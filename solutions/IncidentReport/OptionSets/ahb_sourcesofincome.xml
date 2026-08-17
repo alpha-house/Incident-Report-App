@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="ahb_sourcesofincome" localizedName="Sources Of Income" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <ExternalTypeName></ExternalTypeName>
+  <displaynames>
+    <displayname description="Sources Of Income" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="747630000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Aboriginal Funding" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Alberta Works/Income Support" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Assured Income for the Severely Handicapped (AISH)" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Canada Pension Plan Benefits" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Canada Pension Plan Disability Benefits" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630005" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Employment Insurance (EI)" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630006" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Full-time Employment" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630007" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Guaranteed Income Supplement or Survivor’s Allowance" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630008" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Long-term Disability (private)" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630009" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Old Age Security Pension (OAS)" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630010" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other Tax Credits" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630011" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Part-time Employment" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630012" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Retirement pensions, superannuation &amp; Annuities" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630013" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Self Employed" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630014" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="War Veterans Allowance/Veterans Benefits" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630015" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Workers’ Compensation Benefit" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630016" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="No Income" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630017" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630018" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Don't Know" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="747630019" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Declined To Answer" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+  </options>
+</optionset>

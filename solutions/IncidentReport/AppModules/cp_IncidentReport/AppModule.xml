@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>cp_IncidentReport</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="contact" />
+    <AppModuleComponent type="1" schemaName="cp_incidentreport" />
+    <AppModuleComponent type="1" schemaName="cp_incidentreportapprover" />
+    <AppModuleComponent type="1" schemaName="cp_staff" />
+    <AppModuleComponent type="26" id="{cc8fa08a-6f6d-f011-b4cb-000d3af31ea9}" />
+    <AppModuleComponent type="26" id="{69242bb2-6f6d-f011-b4cb-000d3af31ea9}" />
+    <AppModuleComponent type="26" id="{2047a955-d060-f011-bec1-000d3af31ea9}" />
+    <AppModuleComponent type="26" id="{5499ab08-9453-f011-bec2-000d3af31ea9}" />
+    <AppModuleComponent type="26" id="{35346ddc-9353-f011-bec2-000d3af3d874}" />
+    <AppModuleComponent type="26" id="{86e4654f-b947-f011-877a-002248afc7f3}" />
+    <AppModuleComponent type="26" id="{8a8c4069-6f6d-f011-b4cc-002248afc7f3}" />
+    <AppModuleComponent type="26" id="{2a5a447b-6f6d-f011-b4cc-002248afc7f3}" />
+    <AppModuleComponent type="26" id="{531f64a3-6f6d-f011-b4cc-002248afc7f3}" />
+    <AppModuleComponent type="26" id="{44371ad9-6f6d-f011-b4cc-002248afc7f3}" />
+    <AppModuleComponent type="26" id="{3664a7b3-1d0b-403a-aa66-1b91ea902187}" />
+    <AppModuleComponent type="26" id="{36b1da00-2188-f011-b4cc-6045bd5dcd15}" />
+    <AppModuleComponent type="26" id="{3fbf186f-f450-42b6-8592-775aef5c3577}" />
+    <AppModuleComponent type="26" id="{27ccf99e-21cc-49c2-81c6-82f01d718836}" />
+    <AppModuleComponent type="26" id="{33ffcdfb-79d1-453e-b639-b19cc37ad537}" />
+    <AppModuleComponent type="26" id="{54cfddb8-4b42-4f80-a6a9-ba4a0cadc395}" />
+    <AppModuleComponent type="60" id="{fe9e5251-a047-f011-8779-000d3af31ea9}" />
+    <AppModuleComponent type="60" id="{b6b5838b-4aac-49c8-8c2f-07cba68f4fa2}" />
+    <AppModuleComponent type="60" id="{d64a25d3-e640-4c96-afab-2cdb0fc71179}" />
+    <AppModuleComponent type="62" schemaName="cp_IncidentReport" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{9dfdb7d6-5820-f011-9989-000d3af31ea9}" />
+    <Role id="{8bfc300e-997f-f111-ab0f-7c1e5253346f}" />
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Incident Report" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="This App would be used to record incident report all of Alpha House Services." languagecode="1033" />
+  </Descriptions>
+  <appelements>
+    <appelement uniquename="cp_cp_IncidentReport_canvasappid_cp_incidentreportdefaultcommandlibrary_4f82b">
+      <canvasappid>
+        <name>cp_incidentreportdefaultcommandlibrary_4f82b</name>
+      </canvasappid>
+      <iscustomizable>1</iscustomizable>
+      <name>cp_cp_IncidentReport_canvasappid_cp_incidentreportdefaultcommandlibrary_4f82b</name>
+    </appelement>
+  </appelements>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

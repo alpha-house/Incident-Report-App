@@ -1,0 +1,21 @@
+<html><head>
+    <title> FOIP NOTIFICATION </title>
+     <link rel="stylesheet" href="../webresources/cp_customstyles.css">
+<meta><meta><meta></head>
+<body style="overflow-wrap: break-word;" onfocusout="parent.setEmailRange();">
+    <div class="content">        
+        <div class="section">           
+            <p>
+               This personal information is being collected under the authority of Section 33(c) of the Freedom of Information and Protection of Privacy ACT (the `FOIP`) and/or 
+			   in accordance with any applicable agreements in place. All personal information collected during the registration process, during the course of the client`s stay, 
+			   and for participation in any programs will be used to provide services and ensure a safe and secure environment for all our clients. 
+			   It will be treated in accordance with the privacy provision of Part 2 of the FOIP. Limited information may also be provided to the Minister of Human Services for the purpose of carrying out programs, 
+			   activities or policies under his administration (e.g. research, statistical analysis) or for receiving provincial and/or federal funding. Do you have any questions or concerns?
+            </p>
+
+            
+        </div>               
+    </div>
+
+
+</body></html>

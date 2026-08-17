@@ -1,0 +1,14 @@
+<html><head>
+    <title>Instructions</title>
+    <link rel="stylesheet" href="../webresources/cp_customstyles.css">
+<meta><meta><meta><meta><meta></head>
+<body onfocusout="parent.setEmailRange();" style="overflow-wrap: break-word;">
+    <div class="instructions">
+        <p>
+<b>**Staff Consent**</b><br/>
+By providing my full name below, I hereby confirm that all information contained in this incident report form is accurate and true to the best of my knowledge.</p>
+    </div>
+
+
+
+</body></html>

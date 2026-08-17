@@ -1,0 +1,126 @@
+// cp_/js/incident.saveandnew.js
+function saveAndNew(executionContext) {
+  var fc = executionContext.getFormContext ? executionContext.getFormContext() : Xrm.Page;
+
+  // Refresh ribbon (safe no-op if unavailable)
+  try { fc.ui.refreshRibbon(); } catch (e) {}
+
+  // Capture values from current form
+  var multiple_clients_reference = (fc.getAttribute("cp_multipleclientsreference") || { getValue: () => null }).getValue();
+  var reporting_reference        = (fc.getAttribute("cp_reportingreference")        || { getValue: () => null }).getValue();
+  var valueForNew                = multiple_clients_reference || reporting_reference;
+
+  // Save current record first
+  fc.data.save().then(function () {
+    // Re-read the ID AFTER save (important)
+    var recordId = (fc.data.entity.getId() || "").replace("{","").replace("}","");
+
+    // If we can't resolve an ID for any reason, still move on to new form
+    if (!recordId) {
+      return openNewForm(valueForNew);
+    }
+
+    // Retrieve Created By for the current record
+    Xrm.WebApi.retrieveRecord(
+      "cp_incidentreport",
+      recordId,
+      "?$select=_createdby_value,createdon"
+    ).then(function (rec) {
+      var createdById = rec && rec["_createdby_value"]
+        ? rec["_createdby_value"].replace("{","").replace("}","")
+        : null;
+
+      // If createdBy not available, still open the new form
+      if (!createdById) {
+        openNewForm(valueForNew);
+        return;
+      }
+
+      // List records created by same user (newest first)
+      var fetchXml =
+        "<fetch mapping='logical'>" +
+          "<entity name='cp_incidentreport'>" +
+            "<attribute name='cp_incidentreportid'/>" +
+            "<attribute name='createdon'/>" +
+            "<attribute name='cp_multipleclientsreference'/>" +
+            "<attribute name='cp_reportingreference'/>" +
+            "<filter>" +
+              "<condition attribute='createdby' operator='eq' value='" + createdById + "'/>" +
+            "</filter>" +
+            "<order attribute='createdon' descending='true'/>" +
+          "</entity>" +
+        "</fetch>";
+
+      Xrm.WebApi.retrieveMultipleRecords(
+        "cp_incidentreport",
+        "?fetchXml=" + encodeURIComponent(fetchXml)
+      ).then(function () {
+        // We don't need the list to decide the prefill value per your rules
+        openNewForm(valueForNew);
+      }, function () {
+        // If listing fails, still proceed
+        openNewForm(valueForNew);
+      });
+
+    }, function () {
+      // If reading createdby fails, still proceed
+      openNewForm(valueForNew);
+    });
+
+  }, function (err) {
+    console.error("Save failed: " + (err && err.message ? err.message : err));
+  });
+
+  function openNewForm(valueForNew) {
+    var formParams = {};
+    if (valueForNew) formParams["cp_multipleclientsreference"] = valueForNew;
+
+    // Small defer avoids racing navigation immediately after save
+    setTimeout(function () {
+      Xrm.Navigation.openForm(
+        { entityName: "cp_incidentreport", useQuickCreate: false },
+        formParams
+      ).then(
+        function () { /* no-op */ },
+        function (e) { console.error("openForm error: " + (e && e.message ? e.message : e)); }
+      );
+    }, 50);
+  }
+}
+
+
+
+
+
+// cp_/js/incident.ribbontools.js
+function refreshRibbon(executionContext){
+  var formContext = executionContext.getFormContext();
+  formContext.ui.refreshRibbon(); // forces reevaluation of rules
+}
+
+
+function onSaveAdditionalClients(executionContext) {
+  var fc = executionContext.getFormContext();
+  var args = executionContext.getEventArgs();
+
+  // 59 = Save & New
+  if (args.getSaveMode() !== 59) return;
+
+
+
+  // Save current record, then open new with cp_reportingreference only
+  fc.data.save().then(function () {
+    var reportingRef = null;
+    var attr = fc.getAttribute("cp_reportingreference");
+    if (attr) reportingRef = attr.getValue();
+
+    var formParams = {};
+    if (reportingRef) formParams["cp_multipleclientsreference"] = reportingRef;
+
+    Xrm.Navigation.openForm({ entityName: "cp_incidentreport" }, formParams);
+  });
+}
+
+
+
+

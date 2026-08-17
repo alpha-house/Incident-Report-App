@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="cp_IREnvironmentUrlandAppID">
+  <defaultvalue>https://orgebf6398d.crm3.dynamics.com/main.aspx?appid=19185df7-6c6d-f011-b4cc-002248afc7f3&amp;pagetype=entityrecord&amp;etn=cp_incidentreport&amp;id=</defaultvalue>
+  <description default="This is the text for the environment url and the app id for the incident report app. It will be used for approval request PA Flows.">
+    <label description="This is the text for the environment url and the app id for the incident report app. It will be used for approval request PA Flows." languagecode="1033" />
+  </description>
+  <displayname default="IR Environment Url and App ID">
+    <label description="IR Environment Url and App ID" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.34</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

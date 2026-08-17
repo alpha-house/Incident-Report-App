@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{1d153917-9e14-f011-9989-002248b02782}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="cp_name" select="1" icon="1" preview="1">
+        <row name="result" id="cp_cp_emergencycontactid">
+          <cell name="cp_name" width="223" />
+          <cell name="cp_cp_client" width="100" />
+          <cell name="cp_contactname" width="121" />
+          <cell name="cp_contactphonenumber" width="172" />
+          <cell name="cp_relationship" width="111" />
+          <cell name="cp_awarenessofsubstanceuse" width="204" />
+          <cell name="cp_usagenotes" width="112" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="cp_cp_emergencycontact">
+          <attribute name="cp_cp_emergencycontactid" />
+          <attribute name="cp_contactname" />
+          <attribute name="cp_cp_client" />
+          <attribute name="cp_contactphonenumber" />
+          <attribute name="cp_relationship" />
+          <attribute name="cp_awarenessofsubstanceuse" />
+          <attribute name="cp_usagenotes" />
+          <attribute name="cp_name" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Emergency Contacts - Boreal" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

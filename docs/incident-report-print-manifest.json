@@ -1,0 +1,1182 @@
+{
+  "entity": "cp_incidentreport",
+  "generatedNote": "Field metadata verified against Entity.xml; layout verified against FormXml section/control order (including header). Generated 2026-08-17.",
+  "fields": {
+    "ahb_residency": {
+      "type": "lookup",
+      "entityDisplayName": "Residency"
+    },
+    "cp_actiontaken": {
+      "type": "longText",
+      "entityDisplayName": "Action Taken"
+    },
+    "cp_actiontakenasaresultofoutsideassistance": {
+      "type": "longText",
+      "entityDisplayName": "Action Taken As A Result Of Outside Assistance"
+    },
+    "cp_approvalrequestercomments": {
+      "type": "longText",
+      "entityDisplayName": "Approval Requester Comments"
+    },
+    "cp_approverscomments": {
+      "type": "longText",
+      "entityDisplayName": "Approvers Comments"
+    },
+    "cp_area": {
+      "type": "shortText",
+      "entityDisplayName": "Area"
+    },
+    "cp_arethereadditionalclientsinvolved": {
+      "type": "choice",
+      "entityDisplayName": "Are There Additional Clients Involved"
+    },
+    "cp_authoritieshavebeeninformedwithin24hours": {
+      "type": "boolean",
+      "entityDisplayName": "Authorities Have Been Informed Within 24 Hours"
+    },
+    "cp_buildingnameoraddress": {
+      "type": "shortText",
+      "entityDisplayName": "Building Name Or Address"
+    },
+    "cp_calledat": {
+      "type": "date",
+      "entityDisplayName": "911 Called At"
+    },
+    "cp_cidentandinjuryreportsenttomanagerandhr": {
+      "type": "boolean",
+      "entityDisplayName": "cident and Injury Report sent to Manager and HR"
+    },
+    "cp_client": {
+      "type": "lookup",
+      "entityDisplayName": "Client"
+    },
+    "cp_clientreinformedofrightson": {
+      "type": "date",
+      "entityDisplayName": "Client Re-informed Of Rights On"
+    },
+    "cp_clientstaffhospitalizationduetoinjury": {
+      "type": "choice",
+      "entityDisplayName": "Client/Staff Hospitalization Due To Injury"
+    },
+    "cp_cpireviewassignedto": {
+      "type": "lookup",
+      "entityDisplayName": "CPI Review Assigned To"
+    },
+    "cp_cpireviewrequired": {
+      "type": "choice",
+      "entityDisplayName": "CPI Review Required"
+    },
+    "cp_dateandtimeinformed": {
+      "type": "date",
+      "entityDisplayName": "Date and Time Informed"
+    },
+    "cp_datecanadianaccreditationcouncilinformed": {
+      "type": "date",
+      "entityDisplayName": "Date Canadian Accreditation Council Informed"
+    },
+    "cp_datecpireviewcompleted": {
+      "type": "date",
+      "entityDisplayName": "Date CPI Review Completed"
+    },
+    "cp_datecpireviewwasassigned": {
+      "type": "date",
+      "entityDisplayName": "Date CPI Review Was Assigned"
+    },
+    "cp_dateforwardedtocac": {
+      "type": "date",
+      "entityDisplayName": "Date Forwarded To CAC"
+    },
+    "cp_dateforwardedtofunder": {
+      "type": "date",
+      "entityDisplayName": "Date Forwarded To Funder"
+    },
+    "cp_dateforwardedtolicensing": {
+      "type": "date",
+      "entityDisplayName": "Date Forwarded To Licensing"
+    },
+    "cp_datefunderinformed": {
+      "type": "date",
+      "entityDisplayName": "Date Funder Informed"
+    },
+    "cp_dateincidentreportsenttohrandmanager": {
+      "type": "date",
+      "entityDisplayName": "Date Incident Report sent to HR and Manager"
+    },
+    "cp_dateinvestigationcompleted": {
+      "type": "date",
+      "entityDisplayName": "Date Investigation Completed"
+    },
+    "cp_dateinvestigationwasassigned": {
+      "type": "date",
+      "entityDisplayName": "Date Investigation Was Assigned"
+    },
+    "cp_datelicensinginformed": {
+      "type": "date",
+      "entityDisplayName": "Date Licensing Informed"
+    },
+    "cp_dateofincident": {
+      "type": "date",
+      "entityDisplayName": "Date of Incident"
+    },
+    "cp_datepresentedatdirectorsmeeting": {
+      "type": "date",
+      "entityDisplayName": "Date Presented  at Directors Meeting"
+    },
+    "cp_datereviewed": {
+      "type": "date",
+      "entityDisplayName": "Date Reviewed"
+    },
+    "cp_deathofclientstaffvolunteer": {
+      "type": "choice",
+      "entityDisplayName": "Death of Client/Staff/Volunteer"
+    },
+    "cp_descriptionofincident": {
+      "type": "longText",
+      "entityDisplayName": "Description of incident"
+    },
+    "cp_didtheinjuryresultinanactivewcbclaim": {
+      "type": "choice",
+      "entityDisplayName": "Did The Injury Result In An Active WCB Claim"
+    },
+    "cp_directorrecommendations": {
+      "type": "longText",
+      "entityDisplayName": "Director Recommendations"
+    },
+    "cp_directorthatwascalled": {
+      "type": "lookup",
+      "entityDisplayName": "Director That Was Called"
+    },
+    "cp_emspolicearrivedat": {
+      "type": "date",
+      "entityDisplayName": "EMS/Police Arrived At"
+    },
+    "cp_followuptypeneeded": {
+      "type": "choice",
+      "entityDisplayName": "Follow Up Type Needed"
+    },
+    "cp_hmisfilenumber": {
+      "type": "shortText",
+      "entityDisplayName": "HMIS File Number"
+    },
+    "cp_ifemployeeleftworkforrecovery": {
+      "type": "longText",
+      "entityDisplayName": "If Employee Left Work For Recovery"
+    },
+    "cp_incidentcategory": {
+      "type": "choice",
+      "entityDisplayName": "Incident Category"
+    },
+    "cp_incidentcategory2": {
+      "type": "choiceMulti",
+      "entityDisplayName": "Incident Category 2"
+    },
+    "cp_incidentrecordedby": {
+      "type": "lookup",
+      "entityDisplayName": "Incident Recorded By"
+    },
+    "cp_incidentreport": {
+      "type": "shortText",
+      "entityDisplayName": "Incident Report"
+    },
+    "cp_incidentrequiresclientbereinformedofrights": {
+      "type": "boolean",
+      "entityDisplayName": "Incident Requires Client Be Re-informed Of Rights"
+    },
+    "cp_incidentseverity": {
+      "type": "choice",
+      "entityDisplayName": "Incident Severity"
+    },
+    "cp_incidenttype": {
+      "type": "choice",
+      "entityDisplayName": "Incident Type"
+    },
+    "cp_investigationassignedto": {
+      "type": "lookup",
+      "entityDisplayName": "Investigation Assigned To"
+    },
+    "cp_irapprovalstatus": {
+      "type": "choice",
+      "entityDisplayName": "IR Approval Status"
+    },
+    "cp_levelofintoxication": {
+      "type": "choice",
+      "entityDisplayName": "Level of Intoxication"
+    },
+    "cp_listinjuredstaffandinjuries": {
+      "type": "longText",
+      "entityDisplayName": "List Injured Staff and Injuries"
+    },
+    "cp_managercomments": {
+      "type": "longText",
+      "entityDisplayName": "Manager Comments"
+    },
+    "cp_managersignature": {
+      "type": "longText",
+      "entityDisplayName": "Manager Signature"
+    },
+    "cp_managersignoffdate": {
+      "type": "date",
+      "entityDisplayName": "Manager Signoff Date"
+    },
+    "cp_modifiedworkprovided": {
+      "type": "choice",
+      "entityDisplayName": "Modified Work Provided"
+    },
+    "cp_nameofdirectorinformed": {
+      "type": "lookup",
+      "entityDisplayName": "Name of Director Informed"
+    },
+    "cp_nameofmanagerinformed": {
+      "type": "lookup",
+      "entityDisplayName": "Name of Manager Informed"
+    },
+    "cp_nameofseniordirectorinformed": {
+      "type": "lookup",
+      "entityDisplayName": "Name of Senior Director Informed"
+    },
+    "cp_naturaldisasterorfire": {
+      "type": "choice",
+      "entityDisplayName": "Natural Disaster or Fire"
+    },
+    "cp_oisclinicinfoprovided": {
+      "type": "choice",
+      "entityDisplayName": "OIS Clinic Info Provided"
+    },
+    "cp_otherpeopleinvolved": {
+      "type": "shortText",
+      "entityDisplayName": "Other People Involved"
+    },
+    "cp_outsideassistancerequired": {
+      "type": "boolean",
+      "entityDisplayName": "Outside Assistance Required"
+    },
+    "cp_outsidepersonnelnamebadge": {
+      "type": "shortText",
+      "entityDisplayName": "Outside Personnel Name/Badge #"
+    },
+    "cp_overdosestatsaddedtooverdosestatcollections": {
+      "type": "boolean",
+      "entityDisplayName": "Overdose Stats Added To Overdose Stat Collection S"
+    },
+    "cp_peopleinvolved": {
+      "type": "shortText",
+      "entityDisplayName": "People Involved"
+    },
+    "cp_pleaseselecttheserviceforthisreport": {
+      "type": "choice",
+      "entityDisplayName": "Please Select The Service For This Report"
+    },
+    "cp_protocolsfollowed": {
+      "type": "longText",
+      "entityDisplayName": "Protocols Followed"
+    },
+    "cp_relatedincident": {
+      "type": "lookup",
+      "entityDisplayName": "Related Incident"
+    },
+    "cp_requestapproval": {
+      "type": "boolean",
+      "entityDisplayName": "Request Approval"
+    },
+    "cp_reviewingmanager": {
+      "type": "lookup",
+      "entityDisplayName": "Reviewing Manager"
+    },
+    "cp_shiftsupervisor": {
+      "type": "lookup",
+      "entityDisplayName": "Shift Supervisor"
+    },
+    "cp_shiftsupervisormanagerpresent": {
+      "type": "lookup",
+      "entityDisplayName": "Shift Supervisor/Manager Present"
+    },
+    "cp_significantpropertydamage": {
+      "type": "choice",
+      "entityDisplayName": "Significant Property Damage"
+    },
+    "cp_sstlmngronsite": {
+      "type": "shortText",
+      "entityDisplayName": "SS/TL/Mngr on Site"
+    },
+    "cp_staffassaultresultingininjury": {
+      "type": "choice",
+      "entityDisplayName": "Staff Assault Resulting In Injury"
+    },
+    "cp_staffdebriefdone": {
+      "type": "boolean",
+      "entityDisplayName": "Staff Debrief Done"
+    },
+    "cp_staffinjuryresultedinlosttime": {
+      "type": "choice",
+      "entityDisplayName": "Staff Injury Resulted In Lost Time"
+    },
+    "cp_staffnotpresentfordebrief": {
+      "type": "lookup",
+      "entityDisplayName": "Staff Not Present For Debrief"
+    },
+    "cp_staffpresentfordebrief": {
+      "type": "lookup",
+      "entityDisplayName": "Staff Present For Debrief"
+    },
+    "cp_staffrefuseddebrief": {
+      "type": "lookup",
+      "entityDisplayName": "Staff Refused Debrief"
+    },
+    "cp_staffsignatures": {
+      "type": "shortText",
+      "entityDisplayName": "Staff Signatures"
+    },
+    "cp_supplementaryremarks": {
+      "type": "shortText",
+      "entityDisplayName": "Supplementary Remarks"
+    },
+    "cp_timeofincident": {
+      "type": "shortText",
+      "entityDisplayName": "Time of Incident"
+    },
+    "cp_traumaticincidentriskofpsychinjury": {
+      "type": "choice",
+      "entityDisplayName": "Traumatic Incident – Risk of Psych Injury"
+    },
+    "cp_typeofaidprovided": {
+      "type": "longText",
+      "entityDisplayName": "Type of Aid provided"
+    },
+    "cp_vehicleaccidentresultinginstaffinjury": {
+      "type": "choice",
+      "entityDisplayName": "Vehicle Accident Resulting In Staff Injury"
+    },
+    "cp_vehicleaccidentwithclientsinvehicle": {
+      "type": "choice",
+      "entityDisplayName": "Vehicle Accident With Clients In Vehicle"
+    },
+    "cp_wasdirectorcalled": {
+      "type": "choice",
+      "entityDisplayName": "Was Director Called"
+    },
+    "cp_wasthereastaffinjury": {
+      "type": "boolean",
+      "entityDisplayName": "Was There A Staff Injury"
+    },
+    "cp_wcbclaimdetails": {
+      "type": "longText",
+      "entityDisplayName": "WCB Claim Details"
+    },
+    "cp_whenwasstaffdebriefed": {
+      "type": "date",
+      "entityDisplayName": "When Was Staff Debriefed"
+    },
+    "cp_whoconductedstaffdebrief": {
+      "type": "lookup",
+      "entityDisplayName": "Who Conducted Staff Debrief"
+    },
+    "cp_whoconductedstaffdebrief02": {
+      "type": "shortText",
+      "entityDisplayName": "Who Conducted Staff Debrief 02"
+    },
+    "cp_workersnotpresentfordebrief": {
+      "type": "longText",
+      "entityDisplayName": "Workers Not Present For Debrief"
+    },
+    "cp_workerspresentfordebrief": {
+      "type": "shortText",
+      "entityDisplayName": "Workers Present For Debrief"
+    },
+    "cp_writerssignature": {
+      "type": "longText",
+      "entityDisplayName": "Writers Signature"
+    },
+    "ownerid": {
+      "type": "owner",
+      "entityDisplayName": "Owner"
+    },
+    "owningbusinessunit": {
+      "type": "lookup",
+      "entityDisplayName": "Owning Business Unit"
+    }
+  },
+  "forms": {
+    "Generic": [
+      {
+        "section": "Report Header",
+        "fields": [
+          {
+            "field": "cp_relatedincident",
+            "formLabel": "Related Incident"
+          },
+          {
+            "field": "owningbusinessunit",
+            "formLabel": "Owning Business Unit"
+          },
+          {
+            "field": "cp_incidentreport",
+            "formLabel": "Incident Report"
+          },
+          {
+            "field": "ownerid",
+            "formLabel": "Owner"
+          }
+        ]
+      },
+      {
+        "section": "Incident Type",
+        "fields": [
+          {
+            "field": "cp_incidenttype",
+            "formLabel": "Incident Type"
+          },
+          {
+            "field": "cp_pleaseselecttheserviceforthisreport",
+            "formLabel": "Please Select The Service For This Report"
+          },
+          {
+            "field": "cp_arethereadditionalclientsinvolved",
+            "formLabel": "Are There Additional Clients Involved"
+          }
+        ]
+      },
+      {
+        "section": "Follow Up Type and Severity",
+        "fields": [
+          {
+            "field": "cp_incidentseverity",
+            "formLabel": "Incident Severity"
+          },
+          {
+            "field": "cp_followuptypeneeded",
+            "formLabel": "Follow Up Type Needed"
+          }
+        ]
+      },
+      {
+        "section": "Incident Details",
+        "fields": [
+          {
+            "field": "cp_dateofincident",
+            "formLabel": "Date and Time of Incident"
+          },
+          {
+            "field": "cp_timeofincident",
+            "formLabel": "Time of Incident"
+          },
+          {
+            "field": "cp_incidentrecordedby",
+            "formLabel": "Incident Recorded By"
+          },
+          {
+            "field": "cp_buildingnameoraddress",
+            "formLabel": "Building Name Or Address (if in the community)"
+          },
+          {
+            "field": "cp_area",
+            "formLabel": "Area (Location or Unit Number)"
+          }
+        ]
+      },
+      {
+        "section": "Description of Incident",
+        "fields": [
+          {
+            "field": "cp_client",
+            "formLabel": "Client"
+          },
+          {
+            "field": "cp_levelofintoxication",
+            "formLabel": "Level of Intoxication"
+          },
+          {
+            "field": "cp_descriptionofincident",
+            "formLabel": "Summary of incident"
+          },
+          {
+            "field": "cp_shiftsupervisormanagerpresent",
+            "formLabel": "Shift Supervisor/Manager Present"
+          },
+          {
+            "field": "cp_peopleinvolved",
+            "formLabel": "Other Staff Involved"
+          },
+          {
+            "field": "cp_otherpeopleinvolved",
+            "formLabel": "Other People Involved"
+          },
+          {
+            "field": "cp_sstlmngronsite",
+            "formLabel": "SS/TL/Mngr on Site"
+          },
+          {
+            "field": "cp_protocolsfollowed",
+            "formLabel": "Protocols Followed/Action Taken"
+          },
+          {
+            "field": "cp_actiontakenasaresultofoutsideassistance",
+            "formLabel": "Action Taken by EMS/Police (include if charges were laid and case file number):"
+          },
+          {
+            "field": "cp_outsideassistancerequired",
+            "formLabel": "Outside Assistance Required"
+          },
+          {
+            "field": "cp_overdosestatsaddedtooverdosestatcollections",
+            "formLabel": "Overdose Stats Added To Overdose Stat Collection S"
+          },
+          {
+            "field": "cp_outsidepersonnelnamebadge",
+            "formLabel": "EMS/Police Responding (include badge #)"
+          },
+          {
+            "field": "cp_supplementaryremarks",
+            "formLabel": "Other Remarks, Recommendations or Comments to Note:"
+          }
+        ]
+      },
+      {
+        "section": "signoff",
+        "fields": [
+          {
+            "field": "cp_managersignoffdate",
+            "formLabel": "Manager Signoff Date"
+          },
+          {
+            "field": "cp_managersignature",
+            "formLabel": "Manager Signature"
+          },
+          {
+            "field": "cp_writerssignature",
+            "formLabel": "Writers Signature"
+          }
+        ]
+      },
+      {
+        "section": "Staff Injury",
+        "fields": [
+          {
+            "field": "cp_wasthereastaffinjury",
+            "formLabel": "Was There A Staff Injury"
+          },
+          {
+            "field": "cp_cidentandinjuryreportsenttomanagerandhr",
+            "formLabel": "Incident and Injury Report Sent To Manager and HR"
+          },
+          {
+            "field": "cp_dateincidentreportsenttohrandmanager",
+            "formLabel": "Date Incident Report sent to HR and Manager"
+          },
+          {
+            "field": "cp_typeofaidprovided",
+            "formLabel": "Type of Aid provided"
+          },
+          {
+            "field": "cp_listinjuredstaffandinjuries",
+            "formLabel": "List Injured Staff and Injuries"
+          },
+          {
+            "field": "cp_ifemployeeleftworkforrecovery",
+            "formLabel": "If Employee left work (to recover or seek medical attention, who escorted them, when and to where)"
+          }
+        ]
+      },
+      {
+        "section": "Administration",
+        "fields": [
+          {
+            "field": "cp_staffdebriefdone",
+            "formLabel": "Staff Debrief Done"
+          },
+          {
+            "field": "cp_whenwasstaffdebriefed",
+            "formLabel": "When Was Staff Debriefed"
+          },
+          {
+            "field": "cp_workerspresentfordebrief",
+            "formLabel": "Staff Present For Debrief"
+          },
+          {
+            "field": "cp_workersnotpresentfordebrief",
+            "formLabel": "Staff Not Present For Debrief"
+          },
+          {
+            "field": "cp_reviewingmanager",
+            "formLabel": "Reviewing Manager"
+          },
+          {
+            "field": "cp_datereviewed",
+            "formLabel": "Date Reviewed"
+          },
+          {
+            "field": "cp_managercomments",
+            "formLabel": "Manager Comments"
+          },
+          {
+            "field": "cp_staffinjuryresultedinlosttime",
+            "formLabel": "Staff Injury Resulted In Lost Time"
+          },
+          {
+            "field": "cp_oisclinicinfoprovided",
+            "formLabel": "OIS Clinic Info Provided"
+          },
+          {
+            "field": "cp_didtheinjuryresultinanactivewcbclaim",
+            "formLabel": "Did The Injury Result In An Active WCB Claim"
+          },
+          {
+            "field": "cp_whoconductedstaffdebrief",
+            "formLabel": "Who Conducted Staff Debrief"
+          }
+        ]
+      },
+      {
+        "section": "Incident Category",
+        "fields": [
+          {
+            "field": "cp_incidentcategory",
+            "formLabel": "Incident Category"
+          },
+          {
+            "field": "cp_incidentcategory2",
+            "formLabel": "Incident Category"
+          }
+        ]
+      },
+      {
+        "section": "Request Approval",
+        "fields": [
+          {
+            "field": "cp_requestapproval",
+            "formLabel": "Request Approval"
+          },
+          {
+            "field": "cp_irapprovalstatus",
+            "formLabel": "IR Approval Status"
+          },
+          {
+            "field": "cp_approvalrequestercomments",
+            "formLabel": "Approval Requester Comments"
+          },
+          {
+            "field": "cp_approverscomments",
+            "formLabel": "Approvers Comments"
+          }
+        ]
+      }
+    ],
+    "Boreal": [
+      {
+        "section": "Report Header",
+        "fields": [
+          {
+            "field": "owningbusinessunit",
+            "formLabel": "Owning Business Unit"
+          },
+          {
+            "field": "cp_incidentreport",
+            "formLabel": "Incident Report"
+          },
+          {
+            "field": "ahb_residency",
+            "formLabel": "Residency"
+          },
+          {
+            "field": "ownerid",
+            "formLabel": "Owner"
+          }
+        ]
+      },
+      {
+        "section": "Client Details",
+        "fields": [
+          {
+            "field": "cp_client",
+            "formLabel": "Client"
+          },
+          {
+            "field": "cp_levelofintoxication",
+            "formLabel": "Level of Intoxication"
+          },
+          {
+            "field": "cp_hmisfilenumber",
+            "formLabel": "HMIS File Number"
+          }
+        ]
+      },
+      {
+        "section": "New Section",
+        "fields": [
+          {
+            "field": "cp_incidentrecordedby",
+            "formLabel": "Incident Recorded By"
+          },
+          {
+            "field": "cp_peopleinvolved",
+            "formLabel": "People Involved"
+          },
+          {
+            "field": "cp_shiftsupervisor",
+            "formLabel": "Shift Supervisor"
+          },
+          {
+            "field": "cp_wasthereastaffinjury",
+            "formLabel": "Was There A Staff Injury"
+          },
+          {
+            "field": "cp_listinjuredstaffandinjuries",
+            "formLabel": "List Injured Staff and Injuries"
+          }
+        ]
+      },
+      {
+        "section": "Action Taken and Protocols",
+        "fields": [
+          {
+            "field": "cp_actiontaken",
+            "formLabel": "Action Taken"
+          },
+          {
+            "field": "cp_protocolsfollowed",
+            "formLabel": "Protocols Followed"
+          },
+          {
+            "field": "cp_outsideassistancerequired",
+            "formLabel": "Outside Assistance Required"
+          },
+          {
+            "field": "cp_outsidepersonnelnamebadge",
+            "formLabel": "Outside Personnel Name/Badge #"
+          },
+          {
+            "field": "cp_actiontakenasaresultofoutsideassistance",
+            "formLabel": "Action Taken As A Result Of Outside Assistance"
+          },
+          {
+            "field": "cp_supplementaryremarks",
+            "formLabel": "Supplementary Remarks"
+          }
+        ]
+      },
+      {
+        "section": "Overdoes/Staff Injury Info",
+        "fields": [
+          {
+            "field": "cp_staffdebriefdone",
+            "formLabel": "Staff Debrief Done"
+          },
+          {
+            "field": "cp_shiftsupervisormanagerpresent",
+            "formLabel": "Shift Supervisor/Manager Present"
+          },
+          {
+            "field": "cp_staffpresentfordebrief",
+            "formLabel": "Staff Present For Debrief"
+          },
+          {
+            "field": "cp_staffnotpresentfordebrief",
+            "formLabel": "Staff Not Present For Debrief"
+          },
+          {
+            "field": "cp_staffrefuseddebrief",
+            "formLabel": "Staff Refused Debrief"
+          },
+          {
+            "field": "cp_cidentandinjuryreportsenttomanagerandhr",
+            "formLabel": "Incident and Injury Report Sent To Manager and HR"
+          },
+          {
+            "field": "cp_overdosestatsaddedtooverdosestatcollections",
+            "formLabel": "Overdose Stats Added To Overdose Stat Collection S"
+          }
+        ]
+      },
+      {
+        "section": "Critical Incident Reported",
+        "fields": [
+          {
+            "field": "cp_incidentrequiresclientbereinformedofrights",
+            "formLabel": "This incident requires the client to be re-informed of rights (E.g. to initiate a grievance, contact an advocate, etc.)"
+          },
+          {
+            "field": "cp_clientreinformedofrightson",
+            "formLabel": "Client Re-informed Of Rights On"
+          },
+          {
+            "field": "cp_authoritieshavebeeninformedwithin24hours",
+            "formLabel": "If necessary, appropriate authorities have been informed within 24 hours (E.g. funder, legal guardian, etc.)"
+          }
+        ]
+      },
+      {
+        "section": "Signatures",
+        "fields": [
+          {
+            "field": "cp_managersignature",
+            "formLabel": "Manager Signature"
+          },
+          {
+            "field": "cp_staffsignatures",
+            "formLabel": "Staff Signatures"
+          }
+        ]
+      }
+    ],
+    "Outreach": [
+      {
+        "section": "Report Header",
+        "fields": [
+          {
+            "field": "owningbusinessunit",
+            "formLabel": "Owning Business Unit"
+          },
+          {
+            "field": "cp_incidentreport",
+            "formLabel": "Incident Report"
+          },
+          {
+            "field": "ownerid",
+            "formLabel": "Owner"
+          }
+        ]
+      },
+      {
+        "section": "Incident Type",
+        "fields": [
+          {
+            "field": "cp_incidenttype",
+            "formLabel": "Incident Type"
+          },
+          {
+            "field": "cp_pleaseselecttheserviceforthisreport",
+            "formLabel": "Please Select The Service For This Report"
+          },
+          {
+            "field": "cp_arethereadditionalclientsinvolved",
+            "formLabel": "Are There Additional Clients Involved"
+          },
+          {
+            "field": "cp_incidentseverity",
+            "formLabel": "Incident Severity"
+          }
+        ]
+      },
+      {
+        "section": "Type Of Critical Incident",
+        "fields": [
+          {
+            "field": "cp_clientstaffhospitalizationduetoinjury",
+            "formLabel": "Client/Staff Hospitalization Due To Injury"
+          },
+          {
+            "field": "cp_traumaticincidentriskofpsychinjury",
+            "formLabel": "Traumatic Incident – Risk of Psych Injury"
+          },
+          {
+            "field": "cp_vehicleaccidentwithclientsinvehicle",
+            "formLabel": "Vehicle Accident With Clients In Vehicle"
+          },
+          {
+            "field": "cp_vehicleaccidentresultinginstaffinjury",
+            "formLabel": "Vehicle Accident Resulting In Staff Injury"
+          },
+          {
+            "field": "cp_cpireviewrequired",
+            "formLabel": "CPI Review Required"
+          },
+          {
+            "field": "cp_naturaldisasterorfire",
+            "formLabel": "Natural Disaster or Fire"
+          },
+          {
+            "field": "cp_deathofclientstaffvolunteer",
+            "formLabel": "Death of Client/Staff/Volunteer"
+          },
+          {
+            "field": "cp_staffassaultresultingininjury",
+            "formLabel": "Staff Assault Resulting In Injury"
+          },
+          {
+            "field": "cp_significantpropertydamage",
+            "formLabel": "Significant Property Damage"
+          }
+        ]
+      },
+      {
+        "section": "Critical Incident Details",
+        "fields": [
+          {
+            "field": "cp_dateofincident",
+            "formLabel": "Date and Time of Incident"
+          },
+          {
+            "field": "cp_timeofincident",
+            "formLabel": "Time of Incident"
+          },
+          {
+            "field": "cp_incidentrecordedby",
+            "formLabel": "Incident Recorded By"
+          },
+          {
+            "field": "cp_buildingnameoraddress",
+            "formLabel": "Building Name Or Address (if in the community)"
+          },
+          {
+            "field": "cp_area",
+            "formLabel": "Area (Location or Unit Number)"
+          }
+        ]
+      },
+      {
+        "section": "Description of Incident",
+        "fields": [
+          {
+            "field": "cp_client",
+            "formLabel": "Client"
+          },
+          {
+            "field": "cp_levelofintoxication",
+            "formLabel": "Level of Intoxication"
+          },
+          {
+            "field": "cp_descriptionofincident",
+            "formLabel": "Summary of incident"
+          },
+          {
+            "field": "cp_shiftsupervisormanagerpresent",
+            "formLabel": "Shift Supervisor/Manager Present"
+          },
+          {
+            "field": "cp_peopleinvolved",
+            "formLabel": "Other Staff Involved"
+          },
+          {
+            "field": "cp_otherpeopleinvolved",
+            "formLabel": "Other People Involved"
+          },
+          {
+            "field": "cp_sstlmngronsite",
+            "formLabel": "SS/TL/Mngr on Site"
+          },
+          {
+            "field": "cp_directorthatwascalled",
+            "formLabel": "Director That Was Called"
+          },
+          {
+            "field": "cp_wasdirectorcalled",
+            "formLabel": "Was Director Called"
+          },
+          {
+            "field": "cp_protocolsfollowed",
+            "formLabel": "Protocols Followed/Action Taken"
+          },
+          {
+            "field": "cp_calledat",
+            "formLabel": "911 Called At"
+          },
+          {
+            "field": "cp_emspolicearrivedat",
+            "formLabel": "EMS/Police Arrived At"
+          },
+          {
+            "field": "cp_actiontakenasaresultofoutsideassistance",
+            "formLabel": "Action Taken by EMS/Police (include if charges were laid and case file number):"
+          },
+          {
+            "field": "cp_supplementaryremarks",
+            "formLabel": "Other Remarks, Recommendations or Comments to Note:"
+          }
+        ]
+      },
+      {
+        "section": "Signoff",
+        "fields": [
+          {
+            "field": "cp_managersignoffdate",
+            "formLabel": "Manager Signoff Date"
+          },
+          {
+            "field": "cp_managersignature",
+            "formLabel": "Manager Signature"
+          },
+          {
+            "field": "cp_writerssignature",
+            "formLabel": "Writers Signature"
+          }
+        ]
+      },
+      {
+        "section": "Staff Injury",
+        "fields": [
+          {
+            "field": "cp_wasthereastaffinjury",
+            "formLabel": "Was There A Staff Injury"
+          },
+          {
+            "field": "cp_cidentandinjuryreportsenttomanagerandhr",
+            "formLabel": "Incident and Injury Report Sent To Manager and HR"
+          },
+          {
+            "field": "cp_typeofaidprovided",
+            "formLabel": "Type of Aid provided"
+          },
+          {
+            "field": "cp_dateincidentreportsenttohrandmanager",
+            "formLabel": "Date Incident Report sent to HR and Manager"
+          },
+          {
+            "field": "cp_oisclinicinfoprovided",
+            "formLabel": "OIS Clinic Info Provided"
+          },
+          {
+            "field": "cp_listinjuredstaffandinjuries",
+            "formLabel": "List Injured Staff and Injuries"
+          },
+          {
+            "field": "cp_ifemployeeleftworkforrecovery",
+            "formLabel": "If Employee left work (to recover or seek medical attention, who escorted them, when and to where)"
+          }
+        ]
+      },
+      {
+        "section": "Administration",
+        "fields": [
+          {
+            "field": "cp_whoconductedstaffdebrief02",
+            "formLabel": "Who Conducted Staff Debrief 02"
+          },
+          {
+            "field": "cp_staffdebriefdone",
+            "formLabel": "Staff Debrief Done"
+          },
+          {
+            "field": "cp_workerspresentfordebrief",
+            "formLabel": "Staff Present For Debrief"
+          },
+          {
+            "field": "cp_workersnotpresentfordebrief",
+            "formLabel": "Staff Not Present For Debrief And Why"
+          },
+          {
+            "field": "cp_nameofmanagerinformed",
+            "formLabel": "Name of Manager Informed"
+          },
+          {
+            "field": "cp_dateandtimeinformed",
+            "formLabel": "Date and Time Informed"
+          },
+          {
+            "field": "cp_nameofdirectorinformed",
+            "formLabel": "Name of Director Informed"
+          },
+          {
+            "field": "cp_datepresentedatdirectorsmeeting",
+            "formLabel": "Date Presented  at Directors Meeting"
+          },
+          {
+            "field": "cp_nameofseniordirectorinformed",
+            "formLabel": "Name of Senior Director Informed"
+          },
+          {
+            "field": "cp_datefunderinformed",
+            "formLabel": "Date Funder Informed"
+          },
+          {
+            "field": "cp_datelicensinginformed",
+            "formLabel": "Date Licensing Informed"
+          },
+          {
+            "field": "cp_datecanadianaccreditationcouncilinformed",
+            "formLabel": "Date Canadian Accreditation Council Informed"
+          },
+          {
+            "field": "cp_directorrecommendations",
+            "formLabel": "Director Recommendations"
+          },
+          {
+            "field": "cp_staffinjuryresultedinlosttime",
+            "formLabel": "Staff Injury Resulted In Lost Time"
+          },
+          {
+            "field": "cp_modifiedworkprovided",
+            "formLabel": "Modified Work Provided"
+          },
+          {
+            "field": "cp_didtheinjuryresultinanactivewcbclaim",
+            "formLabel": "Did The Injury Result In An Active WCB Claim"
+          },
+          {
+            "field": "cp_wcbclaimdetails",
+            "formLabel": "WCB Claim Details"
+          }
+        ]
+      },
+      {
+        "section": "CPI Review",
+        "fields": [
+          {
+            "field": "cp_cpireviewassignedto",
+            "formLabel": "CPI Review Assigned To"
+          },
+          {
+            "field": "cp_datecpireviewwasassigned",
+            "formLabel": "Date CPI Review Was Assigned"
+          },
+          {
+            "field": "cp_datecpireviewcompleted",
+            "formLabel": "Date CPI Review Completed"
+          }
+        ]
+      },
+      {
+        "section": "Investigation",
+        "fields": [
+          {
+            "field": "cp_investigationassignedto",
+            "formLabel": "Investigation Assigned To"
+          },
+          {
+            "field": "cp_dateinvestigationwasassigned",
+            "formLabel": "Date Investigation Was Assigned"
+          },
+          {
+            "field": "cp_dateinvestigationcompleted",
+            "formLabel": "Date Investigation Completed"
+          }
+        ]
+      },
+      {
+        "section": "Date Forwarded",
+        "fields": [
+          {
+            "field": "cp_dateforwardedtofunder",
+            "formLabel": "Date Forwarded To Funder"
+          },
+          {
+            "field": "cp_dateforwardedtocac",
+            "formLabel": "Date Forwarded To CAC"
+          },
+          {
+            "field": "cp_dateforwardedtolicensing",
+            "formLabel": "Date Forwarded To Licensing"
+          }
+        ]
+      },
+      {
+        "section": "Incident Category",
+        "fields": [
+          {
+            "field": "cp_incidentcategory",
+            "formLabel": "Incident Category"
+          },
+          {
+            "field": "cp_incidentcategory2",
+            "formLabel": "Incident Category"
+          }
+        ]
+      }
+    ]
+  },
+  "serviceToForm": {
+    "note": "Key = display text of cp_pleaseselecttheserviceforthisreport option. Value = variant key in \"forms\". \"default\" is used for any service value not explicitly listed.",
+    "Detox": "Generic",
+    "Boreal": "Boreal",
+    "Outreach": "Outreach",
+    "default": "Generic"
+  }
+}

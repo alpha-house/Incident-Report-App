@@ -1,0 +1,514 @@
+{
+  "name": "cp_incidentreport",
+  "type": "entity",
+  "note": "Schema extracted from the 'IncidentReport' solution (unmanaged export) in the Alpha House Sandbox environment (https://orgebf6398d.crm3.dynamics.com), main form {b6b5838b-4aac-49c8-8c2f-07cba68f4fa2}. Verified against Entity.xml, FormXml, OptionSets, and Other/Relationships on 2026-08-17.",
+  "columns": [
+
+    {
+      "display name": "Incident Type",
+      "logical name": "cp_incidenttype",
+      "type": "Choice",
+      "values": {
+        "Standard": 121570000,
+        "Critical": 121570001
+      }
+    },
+
+    {
+      "display name": "Please Select The Service For This Report",
+      "logical name": "cp_pleaseselecttheserviceforthisreport",
+      "type": "Choice",
+      "note": "Uses the global option set 'ahb_applist'.",
+      "values": {
+        "Detox": 747630000,
+        "Boreal": 747630001,
+        "Outreach": 747630002,
+        "Outreach for Boreal": 747630003,
+        "Shelter": 121570002,
+        "Housing": 121570003,
+        "PBSH": 121570001,
+        "PBSH - Aurora": 121570005,
+        "PBSH - Francis Manor": 121570006,
+        "PBSH - The Clayton": 121570007,
+        "PBSH - Women's Building": 121570008,
+        "PBSH - Sunalta": 121570009,
+        "PBSH - Veteran's Building": 121570010,
+        "Transitional Housing": 121570004,
+        "Transitional Housing - Providence": 121570011,
+        "Transitional Housing - Boreal": 121570012
+      }
+    },
+
+    {
+      "display name": "Are There Additional Clients Involved",
+      "logical name": "cp_arethereadditionalclientsinvolved",
+      "type": "Choice",
+      "note": "Uses the global option set 'cp_yesno'.",
+      "values": {
+        "Yes": 121570000,
+        "No": 121570001
+      }
+    },
+
+    {
+      "display name": "Follow Up Type Needed",
+      "logical name": "cp_followuptypeneeded",
+      "type": "Choice",
+      "note": "Local (entity-specific) option set.",
+      "values": {
+        "Staff Injury Follow Up": 121570000,
+        "Mgr/SS/TL Follow Up": 121570001,
+        "OD Follow Up": 121570002,
+        "No Follow Up Required": 121570003
+      }
+    },
+
+    {
+      "display name": "Incident Severity",
+      "logical name": "cp_incidentseverity",
+      "type": "Choice",
+      "note": "Uses the global option set 'cp_incidentseverity'. The system itself has a duplicate label 'No Apparent Harm' at both 121570004 and 121570005 -- this is a pre-existing data-quality issue in the org, not a transcription error.",
+      "values": {
+        "Death": 121570000,
+        "Severe Harm": 121570001,
+        "Moderate Harm": 121570002,
+        "Minimal Harm": 121570003,
+        "No Apparent Harm": 121570004,
+        "No Apparent Harm (duplicate)": 121570005,
+        "Close Call/Near Miss": 121570006,
+        "Hazard (no client involved)": 121570007,
+        "Unplanned EMS contact": 121570008,
+        "Unplanned Emergency Room Visits": 121570009,
+        "Unplanned Hospital Admissions": 121570010,
+        "Walk Out": 121570011
+      }
+    },
+
+    {
+      "display name": "Date and Time of Incident",
+      "logical name": "cp_dateofincident",
+      "type": "Date and time",
+      "note": "System display name is 'Date of Incident'; form label is 'Date and Time of Incident'."
+    },
+
+    {
+      "display name": "Time of Incident",
+      "logical name": "cp_timeofincident",
+      "type": "Single-line text",
+      "note": "Max length 100. Disabled/read-only on the form -- likely derived from cp_dateofincident."
+    },
+
+    {
+      "display name": "Building Name Or Address (if in the community)",
+      "logical name": "cp_buildingnameoraddress",
+      "type": "Single-line text",
+      "note": "Max length 100. System display name is 'Building Name Or Address'."
+    },
+
+    {
+      "display name": "Incident Recorded By",
+      "logical name": "cp_incidentrecordedby",
+      "type": "Lookup",
+      "note": "Lookup to the cp_Staff table."
+    },
+
+    {
+      "display name": "Area (Location or Unit Number)",
+      "logical name": "cp_area",
+      "type": "Single-line text",
+      "note": "Max length 100. System display name is 'Area'."
+    },
+
+    {
+      "display name": "Client",
+      "logical name": "cp_client",
+      "type": "Lookup",
+      "note": "Lookup to the Contact table."
+    },
+
+    {
+      "display name": "HMIS File Number",
+      "logical name": "cp_hmisfilenumber",
+      "type": "Single-line text",
+      "note": "This is a field on the related Contact table, surfaced on the form via a Quick View control (QuickviewControl1757364261716) bound to cp_client, not a column on cp_incidentreport itself."
+    },
+
+    {
+      "display name": "Level of Intoxication",
+      "logical name": "cp_levelofintoxication",
+      "type": "Choice",
+      "note": "Uses the global option set 'cp_levelofintoxication'.",
+      "values": {
+        "1": 121570000,
+        "2": 121570001,
+        "2.5": 121570002,
+        "3": 121570003,
+        "3.5": 121570004,
+        "4": 121570005,
+        "NA": 121570006
+      }
+    },
+
+    {
+      "display name": "Summary of incident",
+      "logical name": "cp_descriptionofincident",
+      "type": "Multiple lines of text",
+      "note": "Max length 20000. System display name is 'Description of incident'."
+    },
+
+    {
+      "display name": "Shift Supervisor/Manager Present",
+      "logical name": "cp_shiftsupervisormanagerpresent",
+      "type": "Lookup",
+      "note": "Lookup to the cp_Staff table."
+    },
+
+    {
+      "display name": "Other Staff Involved",
+      "logical name": "cp_peopleinvolved",
+      "type": "Single-line text",
+      "note": "Max length 1000. System display name is 'People Involved' -- differs from the form label 'Other Staff Involved'."
+    },
+
+    {
+      "display name": "Other People Involved",
+      "logical name": "cp_otherpeopleinvolved",
+      "type": "Single-line text",
+      "note": "Max length 500."
+    },
+
+    {
+      "display name": "SS/TL/Mngr on Site",
+      "logical name": "cp_sstlmngronsite",
+      "type": "Single-line text",
+      "note": "Max length 1000."
+    },
+
+    {
+      "display name": "Protocols Followed/Action Taken",
+      "logical name": "cp_protocolsfollowed",
+      "type": "Multiple lines of text",
+      "note": "Max length 2000. System display name is 'Protocols Followed'."
+    },
+
+    {
+      "display name": "Action Taken by EMS/Police (include if charges were laid and case file number):",
+      "logical name": "cp_actiontakenasaresultofoutsideassistance",
+      "type": "Multiple lines of text",
+      "note": "Max length 2000. System display name is 'Action Taken As A Result Of Outside Assistance'."
+    },
+
+    {
+      "display name": "Outside Assistance Required",
+      "logical name": "cp_outsideassistancerequired",
+      "type": "Two Options",
+      "values": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+
+    {
+      "display name": "Overdose Stats Added To Overdose Stat Collection S",
+      "logical name": "cp_overdosestatsaddedtooverdosestatcollections",
+      "type": "Two Options",
+      "note": "Form label appears truncated relative to the logical name (...collections).",
+      "values": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+
+    {
+      "display name": "EMS/Police Responding (include badge #)",
+      "logical name": "cp_outsidepersonnelnamebadge",
+      "type": "Single-line text",
+      "note": "Max length 100. System display name is 'Outside Personnel Name/Badge #'."
+    },
+
+    {
+      "display name": "Other Remarks, Recommendations or Comments to Note:",
+      "logical name": "cp_supplementaryremarks",
+      "type": "Single-line text",
+      "note": "Max length 1000. System display name is 'Supplementary Remarks'."
+    },
+
+    {
+      "display name": "Manager Signoff Date",
+      "logical name": "cp_managersignoffdate",
+      "type": "Date and time"
+    },
+
+    {
+      "display name": "Manager Signature",
+      "logical name": "cp_managersignature",
+      "type": "Multiple lines of text",
+      "note": "Max length 20000. Rendered on the form via the custom Signature control (MscrmControls.Signature.SignatureControl) -- the large blank box with Clear/Confirm buttons at the top of the form."
+    },
+
+    {
+      "display name": "Writers Signature",
+      "logical name": "cp_writerssignature",
+      "type": "Multiple lines of text",
+      "note": "Max length 20000. Same Signature control as cp_managersignature."
+    },
+
+    {
+      "display name": "Was There A Staff Injury",
+      "logical name": "cp_wasthereastaffinjury",
+      "type": "Two Options",
+      "values": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+
+    {
+      "display name": "Incident and Injury Report Sent To Manager and HR",
+      "logical name": "cp_cidentandinjuryreportsenttomanagerandhr",
+      "type": "Two Options",
+      "note": "System display name is 'cident and Injury Report sent to Manager and HR' -- appears to be a pre-existing typo (missing leading 'In') in the live schema.",
+      "values": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+
+    {
+      "display name": "Date Incident Report sent to HR and Manager",
+      "logical name": "cp_dateincidentreportsenttohrandmanager",
+      "type": "Date and time"
+    },
+
+    {
+      "display name": "Type of Aid provided",
+      "logical name": "cp_typeofaidprovided",
+      "type": "Multiple lines of text",
+      "note": "Max length 2000."
+    },
+
+    {
+      "display name": "List Injured Staff and Injuries",
+      "logical name": "cp_listinjuredstaffandinjuries",
+      "type": "Multiple lines of text",
+      "note": "Max length 2000."
+    },
+
+    {
+      "display name": "If Employee left work (to recover or seek medical attention, who escorted them, when and to where)",
+      "logical name": "cp_ifemployeeleftworkforrecovery",
+      "type": "Multiple lines of text",
+      "note": "Max length 2000. System display name is 'If Employee Left Work For Recovery'."
+    },
+
+    {
+      "display name": "Staff Debrief Done",
+      "logical name": "cp_staffdebriefdone",
+      "type": "Two Options",
+      "values": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+
+    {
+      "display name": "When Was Staff Debriefed",
+      "logical name": "cp_whenwasstaffdebriefed",
+      "type": "Date and time"
+    },
+
+    {
+      "display name": "Staff Present For Debrief",
+      "logical name": "cp_workerspresentfordebrief",
+      "type": "Single-line text",
+      "note": "Max length 200. System display name is 'Workers Present For Debrief'. This is a plain text field, distinct from a separate, form-unused lookup field cp_staffpresentfordebrief (-> cp_Staff)."
+    },
+
+    {
+      "display name": "Staff Not Present For Debrief",
+      "logical name": "cp_workersnotpresentfordebrief",
+      "type": "Multiple lines of text",
+      "note": "Max length 2000. System display name is 'Workers Not Present For Debrief'. Distinct from a separate, form-unused lookup field cp_staffnotpresentfordebrief (-> cp_Staff)."
+    },
+
+    {
+      "display name": "Reviewing Manager",
+      "logical name": "cp_reviewingmanager",
+      "type": "Lookup",
+      "note": "Lookup to the cp_Staff table."
+    },
+
+    {
+      "display name": "Date Reviewed",
+      "logical name": "cp_datereviewed",
+      "type": "Date and time"
+    },
+
+    {
+      "display name": "Manager Comments",
+      "logical name": "cp_managercomments",
+      "type": "Multiple lines of text",
+      "note": "Max length 2000."
+    },
+
+    {
+      "display name": "Staff Injury Resulted In Lost Time",
+      "logical name": "cp_staffinjuryresultedinlosttime",
+      "type": "Choice",
+      "note": "Uses the global option set 'cp_yesno'.",
+      "values": {
+        "Yes": 121570000,
+        "No": 121570001
+      }
+    },
+
+    {
+      "display name": "OIS Clinic Info Provided",
+      "logical name": "cp_oisclinicinfoprovided",
+      "type": "Choice",
+      "note": "Uses the global option set 'cp_yesno'.",
+      "values": {
+        "Yes": 121570000,
+        "No": 121570001
+      }
+    },
+
+    {
+      "display name": "Did The Injury Result In An Active WCB Claim",
+      "logical name": "cp_didtheinjuryresultinanactivewcbclaim",
+      "type": "Choice",
+      "note": "Uses the global option set 'cp_yesno'.",
+      "values": {
+        "Yes": 121570000,
+        "No": 121570001
+      }
+    },
+
+    {
+      "display name": "Who Conducted Staff Debrief",
+      "logical name": "cp_whoconductedstaffdebrief",
+      "type": "Lookup",
+      "note": "Lookup to the cp_Staff table."
+    },
+
+    {
+      "display name": "Incident Category",
+      "logical name": "cp_incidentcategory",
+      "type": "Choice",
+      "note": "Uses the global option set 'cp_incidentcategory'. Single-select control; visibility is toggled by the onload JS handler 'field_visibility_control' (cp_detox_javascript_functions) based on the user's security role.",
+      "values": {
+        "Dangerous situation (threats/acts of violence/weapons)": 121570000,
+        "Death": 121570001,
+        "Overdose": 121570002,
+        "Medication Error": 121570003,
+        "Vehicle Incident": 121570004,
+        "Staff Injury": 121570005,
+        "Eviction that is the result of violence and/or dangerous situation": 121570006,
+        "Incident that may garner media attention": 121570007,
+        "Medical emergency, serious illness, accident requiring medical/EMS or justice interventions": 121570008,
+        "Risk to public safety (criminal charges related to violence, sexual violence, dangerous offenses such as armed robbery, Form 10, e.t.c)": 121570009,
+        "Searches that are not part of regular programming": 121570010,
+        "Significant damage to property/building": 121570011,
+        "Suspicious/allegations of abuse within/outside the agency": 121570012,
+        "Use of restricting procedures (restraints, unlocked confinement, etc.)": 121570013,
+        "Unauthorized/unanticipated absence from the program": 121570014,
+        "Use of inappropriate strategies to influence client behaviour": 121570015,
+        "Thoughts of or attempts at suicide/self-harm": 121570016,
+        "Client Injury": 121570017,
+        "Mental Health": 121570018,
+        "Aggression/Verbal Threats": 121570019,
+        "Staff Assault": 121570020,
+        "Client Assault": 121570021,
+        "CPS Call": 121570022,
+        "Fire Alarm Sounded": 121570023,
+        "Client No-Entry/Building Bar": 121570024,
+        "Dangerous Item(s) Confiscation": 121570025,
+        "Positive Toxicology Test": 121570026,
+        "Hospital Transport": 121570027,
+        "Biohazard/OHS": 121570028,
+        "Others": 121570029,
+        "Client Self-Discharged": 121570030,
+        "Client Staff Discharge": 121570031,
+        "Alpha Property Damage": 121570032,
+        "Welfare Check": 121570033,
+        "Emergency Services Called": 121570034,
+        "Building / Maintenance Issues": 121570035,
+        "Guest Incident": 121570036
+      }
+    },
+
+    {
+      "display name": "Incident Category",
+      "logical name": "cp_incidentcategory2",
+      "type": "Choice (multi-select)",
+      "note": "A second control on the same 'Incident Category' section, bound to a separate field but sharing the same global option set 'cp_incidentcategory' (values identical to cp_incidentcategory above). Also role-gated by 'field_visibility_control'."
+    },
+
+    {
+      "display name": "Request Approval",
+      "logical name": "cp_requestapproval",
+      "type": "Two Options",
+      "note": "Rendered with the Toggle control on the 'Request Approval' tab.",
+      "values": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+
+    {
+      "display name": "IR Approval Status",
+      "logical name": "cp_irapprovalstatus",
+      "type": "Choice",
+      "note": "Uses the global option set 'cp_irapprovalstatus'. Disabled/read-only on the form.",
+      "values": {
+        "Pending Approval": 121570000,
+        "Needs Review": 121570001,
+        "Approved": 121570002,
+        "Rejected": 121570003
+      }
+    },
+
+    {
+      "display name": "Approval Requester Comments",
+      "logical name": "cp_approvalrequestercomments",
+      "type": "Multiple lines of text",
+      "note": "Max length 20000."
+    },
+
+    {
+      "display name": "Approvers Comments",
+      "logical name": "cp_approverscomments",
+      "type": "Multiple lines of text",
+      "note": "Max length 20000."
+    },
+
+    {
+      "display name": "Related Incident",
+      "logical name": "cp_relatedincident",
+      "type": "Lookup",
+      "note": "Self-referencing lookup to cp_IncidentReport. Shown in the form header."
+    },
+
+    {
+      "display name": "Incident Report",
+      "logical name": "cp_incidentreport",
+      "type": "Single-line text",
+      "note": "Primary Name column (max length 850). Shown in the form header. Auto-populated by the 'Incident Report - Set Name' workflow rather than typed directly by users."
+    },
+
+    {
+      "display name": "Owning Business Unit",
+      "logical name": "owningbusinessunit",
+      "type": "Lookup",
+      "note": "Standard Dataverse system column, not custom to this entity. Shown in the form header."
+    },
+
+    {
+      "display name": "Owner",
+      "logical name": "ownerid",
+      "type": "Owner (Lookup: User or Team)",
+      "note": "Standard Dataverse system column, not custom to this entity. Shown in the form header."
+    }
+
+  ]
+}

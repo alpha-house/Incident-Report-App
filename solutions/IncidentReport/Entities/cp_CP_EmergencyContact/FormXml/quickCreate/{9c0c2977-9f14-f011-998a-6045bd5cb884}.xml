@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{9c0c2977-9f14-f011-998a-6045bd5cb884}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="F931FFE2-B873-473F-8F95-9502F0AA3F5E" name="tab_1" showlabel="false" labelid="{40db7369-7644-4c6c-a8b0-a891da0a4bb5}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section id="0C655D4E-C6E3-424E-9AF5-71E72D30D12E" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{3e66aa59-8f2c-4171-a653-0aceb5d36a01}">
+                  <labels>
+                    <label description="Emergency Contact Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2bc87033-f4e3-45e0-b61c-92659eb7213d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Client" languagecode="1033" />
+                        </labels>
+                        <control id="cp_cp_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_cp_client" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{845e171f-4086-445e-bd9b-cfa5652b22b3}" locklevel="0" colspan="1" rowspan="1" labelid="{483f8a37-632f-4102-8878-2f53d4aa26d8}">
+                        <labels>
+                          <label description="Contact Name" languagecode="1033" />
+                        </labels>
+                        <control id="cp_contactname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cp_contactname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dd5fb459-7771-4817-a12b-9288a709e1a6}" locklevel="0" colspan="1" rowspan="1" labelid="{d364e70c-7bbb-45bd-88d7-8fe7b66f6d68}">
+                        <labels>
+                          <label description="Contact Phone Number" languagecode="1033" />
+                        </labels>
+                        <control id="cp_contactphonenumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cp_contactphonenumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d0293d23-56c8-4e31-ad52-537cfb5775ef}" locklevel="0" colspan="1" rowspan="1" labelid="{37fbb225-faba-451f-9e92-618a1f65c378}">
+                        <labels>
+                          <label description="Relationship" languagecode="1033" />
+                        </labels>
+                        <control id="cp_relationship" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cp_relationship" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7220a411-3319-4d86-ae33-fc99145a7c78}" locklevel="0" colspan="1" rowspan="1" labelid="{5ebaf896-3407-4be6-b37b-852ad6140cde}">
+                        <labels>
+                          <label description="Awareness Of Substance Use" languagecode="1033" />
+                        </labels>
+                        <control id="cp_awarenessofsubstanceuse" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="cp_awarenessofsubstanceuse" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{43a7556d-b4d6-433a-98bb-650a73233446}" locklevel="0" colspan="1" rowspan="1" labelid="{314d6fed-09c0-4142-954d-35788f08e06c}">
+                        <labels>
+                          <label description="Usage Notes" languagecode="1033" />
+                        </labels>
+                        <control id="cp_usagenotes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="cp_usagenotes" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="02DECBA0-3AE2-484D-A19F-C5353AF4F4F2" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" visible="false" labelid="{093acc21-3b77-4c16-8ec1-df77a59e77f0}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="266FE48D-4D04-4E9A-8C5A-7DEF9A2F059B" labelid="{b08846f1-a384-42af-93cf-b90d2bf37d55}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="46FD66EA-B686-41D9-AAE0-C565BD78EC1F" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" visible="false" labelid="{03f4256b-d018-400c-8432-734460033a67}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="07C04A4E-A482-45CC-BAB7-7FCA3CD02938" labelid="{f17940b1-becb-465c-9089-6b8147c6a151}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create - Boreal" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

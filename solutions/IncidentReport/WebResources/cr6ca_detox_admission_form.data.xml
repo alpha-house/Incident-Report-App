@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{916045d6-b405-f011-bae2-6045bd6057d5}</WebResourceId>
+  <Name>cr6ca_detox_admission_form</Name>
+  <DisplayName>JavaScript Functions</DisplayName>
+  <Description>automation functions for detox intake</Description>
+  <LanguageCode>0</LanguageCode>
+  <WebResourceType>3</WebResourceType>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/cr6ca_detox_admission_form916045D6-B405-F011-BAE2-6045BD6057D5</FileName>
+</WebResource>

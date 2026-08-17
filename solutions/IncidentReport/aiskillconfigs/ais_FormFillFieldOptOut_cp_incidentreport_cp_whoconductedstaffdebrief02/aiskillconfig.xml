@@ -1,0 +1,15 @@
+<aiskillconfig uniquename="ais_FormFillFieldOptOut_cp_incidentreport_cp_whoconductedstaffdebrief02">
+  <aiskill>FormFillFieldOptOut</aiskill>
+  <attribute>
+    <entityid.logicalname>cp_incidentreport</entityid.logicalname>
+    <logicalname>cp_whoconductedstaffdebrief02</logicalname>
+  </attribute>
+  <description>cp_incidentreport - Who Conducted Staff Debrief 02 Form fill opt out</description>
+  <entity>
+    <logicalname>cp_incidentreport</logicalname>
+  </entity>
+  <iscustomizable>1</iscustomizable>
+  <scope>1</scope>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</aiskillconfig>

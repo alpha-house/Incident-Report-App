@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest entity="cp_incidentreport">
+  <fields>
+    <field name="ahb_residency" type="lookup" entityDisplayName="Residency" />
+    <field name="cp_actiontaken" type="longText" entityDisplayName="Action Taken" />
+    <field name="cp_actiontakenasaresultofoutsideassistance" type="longText" entityDisplayName="Action Taken As A Result Of Outside Assistance" />
+    <field name="cp_approvalrequestercomments" type="longText" entityDisplayName="Approval Requester Comments" />
+    <field name="cp_approverscomments" type="longText" entityDisplayName="Approvers Comments" />
+    <field name="cp_area" type="shortText" entityDisplayName="Area" />
+    <field name="cp_arethereadditionalclientsinvolved" type="choice" entityDisplayName="Are There Additional Clients Involved" />
+    <field name="cp_authoritieshavebeeninformedwithin24hours" type="boolean" entityDisplayName="Authorities Have Been Informed Within 24 Hours" />
+    <field name="cp_buildingnameoraddress" type="shortText" entityDisplayName="Building Name Or Address" />
+    <field name="cp_calledat" type="date" entityDisplayName="911 Called At" />
+    <field name="cp_cidentandinjuryreportsenttomanagerandhr" type="boolean" entityDisplayName="cident and Injury Report sent to Manager and HR" />
+    <field name="cp_client" type="lookup" entityDisplayName="Client" />
+    <field name="cp_clientreinformedofrightson" type="date" entityDisplayName="Client Re-informed Of Rights On" />
+    <field name="cp_clientstaffhospitalizationduetoinjury" type="choice" entityDisplayName="Client/Staff Hospitalization Due To Injury" />
+    <field name="cp_cpireviewassignedto" type="lookup" entityDisplayName="CPI Review Assigned To" />
+    <field name="cp_cpireviewrequired" type="choice" entityDisplayName="CPI Review Required" />
+    <field name="cp_dateandtimeinformed" type="date" entityDisplayName="Date and Time Informed" />
+    <field name="cp_datecanadianaccreditationcouncilinformed" type="date" entityDisplayName="Date Canadian Accreditation Council Informed" />
+    <field name="cp_datecpireviewcompleted" type="date" entityDisplayName="Date CPI Review Completed" />
+    <field name="cp_datecpireviewwasassigned" type="date" entityDisplayName="Date CPI Review Was Assigned" />
+    <field name="cp_dateforwardedtocac" type="date" entityDisplayName="Date Forwarded To CAC" />
+    <field name="cp_dateforwardedtofunder" type="date" entityDisplayName="Date Forwarded To Funder" />
+    <field name="cp_dateforwardedtolicensing" type="date" entityDisplayName="Date Forwarded To Licensing" />
+    <field name="cp_datefunderinformed" type="date" entityDisplayName="Date Funder Informed" />
+    <field name="cp_dateincidentreportsenttohrandmanager" type="date" entityDisplayName="Date Incident Report sent to HR and Manager" />
+    <field name="cp_dateinvestigationcompleted" type="date" entityDisplayName="Date Investigation Completed" />
+    <field name="cp_dateinvestigationwasassigned" type="date" entityDisplayName="Date Investigation Was Assigned" />
+    <field name="cp_datelicensinginformed" type="date" entityDisplayName="Date Licensing Informed" />
+    <field name="cp_dateofincident" type="date" entityDisplayName="Date of Incident" />
+    <field name="cp_datepresentedatdirectorsmeeting" type="date" entityDisplayName="Date Presented  at Directors Meeting" />
+    <field name="cp_datereviewed" type="date" entityDisplayName="Date Reviewed" />
+    <field name="cp_deathofclientstaffvolunteer" type="choice" entityDisplayName="Death of Client/Staff/Volunteer" />
+    <field name="cp_descriptionofincident" type="longText" entityDisplayName="Description of incident" />
+    <field name="cp_didtheinjuryresultinanactivewcbclaim" type="choice" entityDisplayName="Did The Injury Result In An Active WCB Claim" />
+    <field name="cp_directorrecommendations" type="longText" entityDisplayName="Director Recommendations" />
+    <field name="cp_directorthatwascalled" type="lookup" entityDisplayName="Director That Was Called" />
+    <field name="cp_emspolicearrivedat" type="date" entityDisplayName="EMS/Police Arrived At" />
+    <field name="cp_followuptypeneeded" type="choice" entityDisplayName="Follow Up Type Needed" />
+    <field name="cp_hmisfilenumber" type="shortText" entityDisplayName="HMIS File Number" />
+    <field name="cp_ifemployeeleftworkforrecovery" type="longText" entityDisplayName="If Employee Left Work For Recovery" />
+    <field name="cp_incidentcategory" type="choice" entityDisplayName="Incident Category" />
+    <field name="cp_incidentcategory2" type="choiceMulti" entityDisplayName="Incident Category 2" />
+    <field name="cp_incidentrecordedby" type="lookup" entityDisplayName="Incident Recorded By" />
+    <field name="cp_incidentreport" type="shortText" entityDisplayName="Incident Report" />
+    <field name="cp_incidentrequiresclientbereinformedofrights" type="boolean" entityDisplayName="Incident Requires Client Be Re-informed Of Rights" />
+    <field name="cp_incidentseverity" type="choice" entityDisplayName="Incident Severity" />
+    <field name="cp_incidenttype" type="choice" entityDisplayName="Incident Type" />
+    <field name="cp_investigationassignedto" type="lookup" entityDisplayName="Investigation Assigned To" />
+    <field name="cp_irapprovalstatus" type="choice" entityDisplayName="IR Approval Status" />
+    <field name="cp_levelofintoxication" type="choice" entityDisplayName="Level of Intoxication" />
+    <field name="cp_listinjuredstaffandinjuries" type="longText" entityDisplayName="List Injured Staff and Injuries" />
+    <field name="cp_managercomments" type="longText" entityDisplayName="Manager Comments" />
+    <field name="cp_managersignature" type="longText" entityDisplayName="Manager Signature" />
+    <field name="cp_managersignoffdate" type="date" entityDisplayName="Manager Signoff Date" />
+    <field name="cp_modifiedworkprovided" type="choice" entityDisplayName="Modified Work Provided" />
+    <field name="cp_nameofdirectorinformed" type="lookup" entityDisplayName="Name of Director Informed" />
+    <field name="cp_nameofmanagerinformed" type="lookup" entityDisplayName="Name of Manager Informed" />
+    <field name="cp_nameofseniordirectorinformed" type="lookup" entityDisplayName="Name of Senior Director Informed" />
+    <field name="cp_naturaldisasterorfire" type="choice" entityDisplayName="Natural Disaster or Fire" />
+    <field name="cp_oisclinicinfoprovided" type="choice" entityDisplayName="OIS Clinic Info Provided" />
+    <field name="cp_otherpeopleinvolved" type="shortText" entityDisplayName="Other People Involved" />
+    <field name="cp_outsideassistancerequired" type="boolean" entityDisplayName="Outside Assistance Required" />
+    <field name="cp_outsidepersonnelnamebadge" type="shortText" entityDisplayName="Outside Personnel Name/Badge #" />
+    <field name="cp_overdosestatsaddedtooverdosestatcollections" type="boolean" entityDisplayName="Overdose Stats Added To Overdose Stat Collection S" />
+    <field name="cp_peopleinvolved" type="shortText" entityDisplayName="People Involved" />
+    <field name="cp_pleaseselecttheserviceforthisreport" type="choice" entityDisplayName="Please Select The Service For This Report" />
+    <field name="cp_protocolsfollowed" type="longText" entityDisplayName="Protocols Followed" />
+    <field name="cp_relatedincident" type="lookup" entityDisplayName="Related Incident" />
+    <field name="cp_requestapproval" type="boolean" entityDisplayName="Request Approval" />
+    <field name="cp_reviewingmanager" type="lookup" entityDisplayName="Reviewing Manager" />
+    <field name="cp_shiftsupervisor" type="lookup" entityDisplayName="Shift Supervisor" />
+    <field name="cp_shiftsupervisormanagerpresent" type="lookup" entityDisplayName="Shift Supervisor/Manager Present" />
+    <field name="cp_significantpropertydamage" type="choice" entityDisplayName="Significant Property Damage" />
+    <field name="cp_sstlmngronsite" type="shortText" entityDisplayName="SS/TL/Mngr on Site" />
+    <field name="cp_staffassaultresultingininjury" type="choice" entityDisplayName="Staff Assault Resulting In Injury" />
+    <field name="cp_staffdebriefdone" type="boolean" entityDisplayName="Staff Debrief Done" />
+    <field name="cp_staffinjuryresultedinlosttime" type="choice" entityDisplayName="Staff Injury Resulted In Lost Time" />
+    <field name="cp_staffnotpresentfordebrief" type="lookup" entityDisplayName="Staff Not Present For Debrief" />
+    <field name="cp_staffpresentfordebrief" type="lookup" entityDisplayName="Staff Present For Debrief" />
+    <field name="cp_staffrefuseddebrief" type="lookup" entityDisplayName="Staff Refused Debrief" />
+    <field name="cp_staffsignatures" type="shortText" entityDisplayName="Staff Signatures" />
+    <field name="cp_supplementaryremarks" type="shortText" entityDisplayName="Supplementary Remarks" />
+    <field name="cp_timeofincident" type="shortText" entityDisplayName="Time of Incident" />
+    <field name="cp_traumaticincidentriskofpsychinjury" type="choice" entityDisplayName="Traumatic Incident – Risk of Psych Injury" />
+    <field name="cp_typeofaidprovided" type="longText" entityDisplayName="Type of Aid provided" />
+    <field name="cp_vehicleaccidentresultinginstaffinjury" type="choice" entityDisplayName="Vehicle Accident Resulting In Staff Injury" />
+    <field name="cp_vehicleaccidentwithclientsinvehicle" type="choice" entityDisplayName="Vehicle Accident With Clients In Vehicle" />
+    <field name="cp_wasdirectorcalled" type="choice" entityDisplayName="Was Director Called" />
+    <field name="cp_wasthereastaffinjury" type="boolean" entityDisplayName="Was There A Staff Injury" />
+    <field name="cp_wcbclaimdetails" type="longText" entityDisplayName="WCB Claim Details" />
+    <field name="cp_whenwasstaffdebriefed" type="date" entityDisplayName="When Was Staff Debriefed" />
+    <field name="cp_whoconductedstaffdebrief" type="lookup" entityDisplayName="Who Conducted Staff Debrief" />
+    <field name="cp_whoconductedstaffdebrief02" type="shortText" entityDisplayName="Who Conducted Staff Debrief 02" />
+    <field name="cp_workersnotpresentfordebrief" type="longText" entityDisplayName="Workers Not Present For Debrief" />
+    <field name="cp_workerspresentfordebrief" type="shortText" entityDisplayName="Workers Present For Debrief" />
+    <field name="cp_writerssignature" type="longText" entityDisplayName="Writers Signature" />
+    <field name="ownerid" type="owner" entityDisplayName="Owner" />
+    <field name="owningbusinessunit" type="lookup" entityDisplayName="Owning Business Unit" />
+  </fields>
+  <forms>
+    <form variant="Generic">
+      <section name="Report Header">
+        <field name="cp_relatedincident" formLabel="Related Incident" />
+        <field name="owningbusinessunit" formLabel="Owning Business Unit" />
+        <field name="cp_incidentreport" formLabel="Incident Report" />
+        <field name="ownerid" formLabel="Owner" />
+      </section>
+      <section name="Incident Type">
+        <field name="cp_incidenttype" formLabel="Incident Type" />
+        <field name="cp_pleaseselecttheserviceforthisreport" formLabel="Please Select The Service For This Report" />
+        <field name="cp_arethereadditionalclientsinvolved" formLabel="Are There Additional Clients Involved" />
+      </section>
+      <section name="Follow Up Type and Severity">
+        <field name="cp_incidentseverity" formLabel="Incident Severity" />
+        <field name="cp_followuptypeneeded" formLabel="Follow Up Type Needed" />
+      </section>
+      <section name="Incident Details">
+        <field name="cp_dateofincident" formLabel="Date and Time of Incident" />
+        <field name="cp_timeofincident" formLabel="Time of Incident" />
+        <field name="cp_incidentrecordedby" formLabel="Incident Recorded By" />
+        <field name="cp_buildingnameoraddress" formLabel="Building Name Or Address (if in the community)" />
+        <field name="cp_area" formLabel="Area (Location or Unit Number)" />
+      </section>
+      <section name="Description of Incident">
+        <field name="cp_client" formLabel="Client" />
+        <field name="cp_levelofintoxication" formLabel="Level of Intoxication" />
+        <field name="cp_descriptionofincident" formLabel="Summary of incident" />
+        <field name="cp_shiftsupervisormanagerpresent" formLabel="Shift Supervisor/Manager Present" />
+        <field name="cp_peopleinvolved" formLabel="Other Staff Involved" />
+        <field name="cp_otherpeopleinvolved" formLabel="Other People Involved" />
+        <field name="cp_sstlmngronsite" formLabel="SS/TL/Mngr on Site" />
+        <field name="cp_protocolsfollowed" formLabel="Protocols Followed/Action Taken" />
+        <field name="cp_actiontakenasaresultofoutsideassistance" formLabel="Action Taken by EMS/Police (include if charges were laid and case file number):" />
+        <field name="cp_outsideassistancerequired" formLabel="Outside Assistance Required" />
+        <field name="cp_overdosestatsaddedtooverdosestatcollections" formLabel="Overdose Stats Added To Overdose Stat Collection S" />
+        <field name="cp_outsidepersonnelnamebadge" formLabel="EMS/Police Responding (include badge #)" />
+        <field name="cp_supplementaryremarks" formLabel="Other Remarks, Recommendations or Comments to Note:" />
+      </section>
+      <section name="signoff">
+        <field name="cp_managersignoffdate" formLabel="Manager Signoff Date" />
+        <field name="cp_managersignature" formLabel="Manager Signature" />
+        <field name="cp_writerssignature" formLabel="Writers Signature" />
+      </section>
+      <section name="Staff Injury">
+        <field name="cp_wasthereastaffinjury" formLabel="Was There A Staff Injury" />
+        <field name="cp_cidentandinjuryreportsenttomanagerandhr" formLabel="Incident and Injury Report Sent To Manager and HR" />
+        <field name="cp_dateincidentreportsenttohrandmanager" formLabel="Date Incident Report sent to HR and Manager" />
+        <field name="cp_typeofaidprovided" formLabel="Type of Aid provided" />
+        <field name="cp_listinjuredstaffandinjuries" formLabel="List Injured Staff and Injuries" />
+        <field name="cp_ifemployeeleftworkforrecovery" formLabel="If Employee left work (to recover or seek medical attention, who escorted them, when and to where)" />
+      </section>
+      <section name="Administration">
+        <field name="cp_staffdebriefdone" formLabel="Staff Debrief Done" />
+        <field name="cp_whenwasstaffdebriefed" formLabel="When Was Staff Debriefed" />
+        <field name="cp_workerspresentfordebrief" formLabel="Staff Present For Debrief" />
+        <field name="cp_workersnotpresentfordebrief" formLabel="Staff Not Present For Debrief" />
+        <field name="cp_reviewingmanager" formLabel="Reviewing Manager" />
+        <field name="cp_datereviewed" formLabel="Date Reviewed" />
+        <field name="cp_managercomments" formLabel="Manager Comments" />
+        <field name="cp_staffinjuryresultedinlosttime" formLabel="Staff Injury Resulted In Lost Time" />
+        <field name="cp_oisclinicinfoprovided" formLabel="OIS Clinic Info Provided" />
+        <field name="cp_didtheinjuryresultinanactivewcbclaim" formLabel="Did The Injury Result In An Active WCB Claim" />
+        <field name="cp_whoconductedstaffdebrief" formLabel="Who Conducted Staff Debrief" />
+      </section>
+      <section name="Incident Category">
+        <field name="cp_incidentcategory" formLabel="Incident Category" />
+        <field name="cp_incidentcategory2" formLabel="Incident Category" />
+      </section>
+      <section name="Request Approval">
+        <field name="cp_requestapproval" formLabel="Request Approval" />
+        <field name="cp_irapprovalstatus" formLabel="IR Approval Status" />
+        <field name="cp_approvalrequestercomments" formLabel="Approval Requester Comments" />
+        <field name="cp_approverscomments" formLabel="Approvers Comments" />
+      </section>
+    </form>
+    <form variant="Boreal">
+      <section name="Report Header">
+        <field name="owningbusinessunit" formLabel="Owning Business Unit" />
+        <field name="cp_incidentreport" formLabel="Incident Report" />
+        <field name="ahb_residency" formLabel="Residency" />
+        <field name="ownerid" formLabel="Owner" />
+      </section>
+      <section name="Client Details">
+        <field name="cp_client" formLabel="Client" />
+        <field name="cp_levelofintoxication" formLabel="Level of Intoxication" />
+        <field name="cp_hmisfilenumber" formLabel="HMIS File Number" />
+      </section>
+      <section name="New Section">
+        <field name="cp_incidentrecordedby" formLabel="Incident Recorded By" />
+        <field name="cp_peopleinvolved" formLabel="People Involved" />
+        <field name="cp_shiftsupervisor" formLabel="Shift Supervisor" />
+        <field name="cp_wasthereastaffinjury" formLabel="Was There A Staff Injury" />
+        <field name="cp_listinjuredstaffandinjuries" formLabel="List Injured Staff and Injuries" />
+      </section>
+      <section name="Action Taken and Protocols">
+        <field name="cp_actiontaken" formLabel="Action Taken" />
+        <field name="cp_protocolsfollowed" formLabel="Protocols Followed" />
+        <field name="cp_outsideassistancerequired" formLabel="Outside Assistance Required" />
+        <field name="cp_outsidepersonnelnamebadge" formLabel="Outside Personnel Name/Badge #" />
+        <field name="cp_actiontakenasaresultofoutsideassistance" formLabel="Action Taken As A Result Of Outside Assistance" />
+        <field name="cp_supplementaryremarks" formLabel="Supplementary Remarks" />
+      </section>
+      <section name="Overdoes/Staff Injury Info">
+        <field name="cp_staffdebriefdone" formLabel="Staff Debrief Done" />
+        <field name="cp_shiftsupervisormanagerpresent" formLabel="Shift Supervisor/Manager Present" />
+        <field name="cp_staffpresentfordebrief" formLabel="Staff Present For Debrief" />
+        <field name="cp_staffnotpresentfordebrief" formLabel="Staff Not Present For Debrief" />
+        <field name="cp_staffrefuseddebrief" formLabel="Staff Refused Debrief" />
+        <field name="cp_cidentandinjuryreportsenttomanagerandhr" formLabel="Incident and Injury Report Sent To Manager and HR" />
+        <field name="cp_overdosestatsaddedtooverdosestatcollections" formLabel="Overdose Stats Added To Overdose Stat Collection S" />
+      </section>
+      <section name="Critical Incident Reported">
+        <field name="cp_incidentrequiresclientbereinformedofrights" formLabel="This incident requires the client to be re-informed of rights (E.g. to initiate a grievance, contact an advocate, etc.)" />
+        <field name="cp_clientreinformedofrightson" formLabel="Client Re-informed Of Rights On" />
+        <field name="cp_authoritieshavebeeninformedwithin24hours" formLabel="If necessary, appropriate authorities have been informed within 24 hours (E.g. funder, legal guardian, etc.)" />
+      </section>
+      <section name="Signatures">
+        <field name="cp_managersignature" formLabel="Manager Signature" />
+        <field name="cp_staffsignatures" formLabel="Staff Signatures" />
+      </section>
+    </form>
+    <form variant="Outreach">
+      <section name="Report Header">
+        <field name="owningbusinessunit" formLabel="Owning Business Unit" />
+        <field name="cp_incidentreport" formLabel="Incident Report" />
+        <field name="ownerid" formLabel="Owner" />
+      </section>
+      <section name="Incident Type">
+        <field name="cp_incidenttype" formLabel="Incident Type" />
+        <field name="cp_pleaseselecttheserviceforthisreport" formLabel="Please Select The Service For This Report" />
+        <field name="cp_arethereadditionalclientsinvolved" formLabel="Are There Additional Clients Involved" />
+        <field name="cp_incidentseverity" formLabel="Incident Severity" />
+      </section>
+      <section name="Type Of Critical Incident">
+        <field name="cp_clientstaffhospitalizationduetoinjury" formLabel="Client/Staff Hospitalization Due To Injury" />
+        <field name="cp_traumaticincidentriskofpsychinjury" formLabel="Traumatic Incident – Risk of Psych Injury" />
+        <field name="cp_vehicleaccidentwithclientsinvehicle" formLabel="Vehicle Accident With Clients In Vehicle" />
+        <field name="cp_vehicleaccidentresultinginstaffinjury" formLabel="Vehicle Accident Resulting In Staff Injury" />
+        <field name="cp_cpireviewrequired" formLabel="CPI Review Required" />
+        <field name="cp_naturaldisasterorfire" formLabel="Natural Disaster or Fire" />
+        <field name="cp_deathofclientstaffvolunteer" formLabel="Death of Client/Staff/Volunteer" />
+        <field name="cp_staffassaultresultingininjury" formLabel="Staff Assault Resulting In Injury" />
+        <field name="cp_significantpropertydamage" formLabel="Significant Property Damage" />
+      </section>
+      <section name="Critical Incident Details">
+        <field name="cp_dateofincident" formLabel="Date and Time of Incident" />
+        <field name="cp_timeofincident" formLabel="Time of Incident" />
+        <field name="cp_incidentrecordedby" formLabel="Incident Recorded By" />
+        <field name="cp_buildingnameoraddress" formLabel="Building Name Or Address (if in the community)" />
+        <field name="cp_area" formLabel="Area (Location or Unit Number)" />
+      </section>
+      <section name="Description of Incident">
+        <field name="cp_client" formLabel="Client" />
+        <field name="cp_levelofintoxication" formLabel="Level of Intoxication" />
+        <field name="cp_descriptionofincident" formLabel="Summary of incident" />
+        <field name="cp_shiftsupervisormanagerpresent" formLabel="Shift Supervisor/Manager Present" />
+        <field name="cp_peopleinvolved" formLabel="Other Staff Involved" />
+        <field name="cp_otherpeopleinvolved" formLabel="Other People Involved" />
+        <field name="cp_sstlmngronsite" formLabel="SS/TL/Mngr on Site" />
+        <field name="cp_directorthatwascalled" formLabel="Director That Was Called" />
+        <field name="cp_wasdirectorcalled" formLabel="Was Director Called" />
+        <field name="cp_protocolsfollowed" formLabel="Protocols Followed/Action Taken" />
+        <field name="cp_calledat" formLabel="911 Called At" />
+        <field name="cp_emspolicearrivedat" formLabel="EMS/Police Arrived At" />
+        <field name="cp_actiontakenasaresultofoutsideassistance" formLabel="Action Taken by EMS/Police (include if charges were laid and case file number):" />
+        <field name="cp_supplementaryremarks" formLabel="Other Remarks, Recommendations or Comments to Note:" />
+      </section>
+      <section name="Signoff">
+        <field name="cp_managersignoffdate" formLabel="Manager Signoff Date" />
+        <field name="cp_managersignature" formLabel="Manager Signature" />
+        <field name="cp_writerssignature" formLabel="Writers Signature" />
+      </section>
+      <section name="Staff Injury">
+        <field name="cp_wasthereastaffinjury" formLabel="Was There A Staff Injury" />
+        <field name="cp_cidentandinjuryreportsenttomanagerandhr" formLabel="Incident and Injury Report Sent To Manager and HR" />
+        <field name="cp_typeofaidprovided" formLabel="Type of Aid provided" />
+        <field name="cp_dateincidentreportsenttohrandmanager" formLabel="Date Incident Report sent to HR and Manager" />
+        <field name="cp_oisclinicinfoprovided" formLabel="OIS Clinic Info Provided" />
+        <field name="cp_listinjuredstaffandinjuries" formLabel="List Injured Staff and Injuries" />
+        <field name="cp_ifemployeeleftworkforrecovery" formLabel="If Employee left work (to recover or seek medical attention, who escorted them, when and to where)" />
+      </section>
+      <section name="Administration">
+        <field name="cp_whoconductedstaffdebrief02" formLabel="Who Conducted Staff Debrief 02" />
+        <field name="cp_staffdebriefdone" formLabel="Staff Debrief Done" />
+        <field name="cp_workerspresentfordebrief" formLabel="Staff Present For Debrief" />
+        <field name="cp_workersnotpresentfordebrief" formLabel="Staff Not Present For Debrief And Why" />
+        <field name="cp_nameofmanagerinformed" formLabel="Name of Manager Informed" />
+        <field name="cp_dateandtimeinformed" formLabel="Date and Time Informed" />
+        <field name="cp_nameofdirectorinformed" formLabel="Name of Director Informed" />
+        <field name="cp_datepresentedatdirectorsmeeting" formLabel="Date Presented  at Directors Meeting" />
+        <field name="cp_nameofseniordirectorinformed" formLabel="Name of Senior Director Informed" />
+        <field name="cp_datefunderinformed" formLabel="Date Funder Informed" />
+        <field name="cp_datelicensinginformed" formLabel="Date Licensing Informed" />
+        <field name="cp_datecanadianaccreditationcouncilinformed" formLabel="Date Canadian Accreditation Council Informed" />
+        <field name="cp_directorrecommendations" formLabel="Director Recommendations" />
+        <field name="cp_staffinjuryresultedinlosttime" formLabel="Staff Injury Resulted In Lost Time" />
+        <field name="cp_modifiedworkprovided" formLabel="Modified Work Provided" />
+        <field name="cp_didtheinjuryresultinanactivewcbclaim" formLabel="Did The Injury Result In An Active WCB Claim" />
+        <field name="cp_wcbclaimdetails" formLabel="WCB Claim Details" />
+      </section>
+      <section name="CPI Review">
+        <field name="cp_cpireviewassignedto" formLabel="CPI Review Assigned To" />
+        <field name="cp_datecpireviewwasassigned" formLabel="Date CPI Review Was Assigned" />
+        <field name="cp_datecpireviewcompleted" formLabel="Date CPI Review Completed" />
+      </section>
+      <section name="Investigation">
+        <field name="cp_investigationassignedto" formLabel="Investigation Assigned To" />
+        <field name="cp_dateinvestigationwasassigned" formLabel="Date Investigation Was Assigned" />
+        <field name="cp_dateinvestigationcompleted" formLabel="Date Investigation Completed" />
+      </section>
+      <section name="Date Forwarded">
+        <field name="cp_dateforwardedtofunder" formLabel="Date Forwarded To Funder" />
+        <field name="cp_dateforwardedtocac" formLabel="Date Forwarded To CAC" />
+        <field name="cp_dateforwardedtolicensing" formLabel="Date Forwarded To Licensing" />
+      </section>
+      <section name="Incident Category">
+        <field name="cp_incidentcategory" formLabel="Incident Category" />
+        <field name="cp_incidentcategory2" formLabel="Incident Category" />
+      </section>
+    </form>
+  </forms>
+  <serviceToForm default="Generic">
+    <map service="Detox" variant="Generic" />
+    <map service="Boreal" variant="Boreal" />
+    <map service="Outreach" variant="Outreach" />
+  </serviceToForm>
+</manifest>

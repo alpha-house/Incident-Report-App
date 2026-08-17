@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{8b4fcbe7-7c34-4e0a-8cb1-a9bc1cc33887}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="cp_name" select="1" icon="1" preview="1">
+        <row name="result" id="cp_cp_emergencycontactid">
+          <cell name="cp_name" width="151" />
+          <cell name="cp_contactname" width="121" />
+          <cell name="cp_relationship" width="111" />
+          <cell name="cp_contactphonenumber" width="172" />
+          <cell name="cp_awarenessofsubstanceuse" width="204" />
+          <cell name="cp_usagenotes" width="112" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="cp_cp_emergencycontact">
+          <attribute name="cp_cp_emergencycontactid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="cp_relationship" />
+          <attribute name="cp_contactphonenumber" />
+          <attribute name="cp_awarenessofsubstanceuse" />
+          <attribute name="cp_usagenotes" />
+          <attribute name="cp_contactname" />
+          <attribute name="cp_name" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="All Emergency Contacts" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

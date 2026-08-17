@@ -1,0 +1,361 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "ahb_sharedcommondataserviceforapps_c4d89"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_approvals": {
+        "api": {
+          "name": "shared_approvals"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cp_sharedapprovals_32ba0"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "IR Environment Url and App ID (cp_IREnvironmentUrlandAppID)": {
+          "defaultValue": "https://orgebf6398d.crm3.dynamics.com/main.aspx?appid=19185df7-6c6d-f011-b4cc-002248afc7f3&pagetype=entityrecord&etn=cp_incidentreport&id=",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cp_IREnvironmentUrlandAppID",
+            "description": "This is the text for the environment url and the app id for the incident report app. It will be used for approval request PA Flows."
+          }
+        }
+      },
+      "triggers": {
+        "When_IR_is_added_or_modified": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "cp_incidentreport",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "cp_requestapproval"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "bf7a3c61-1ed7-4e44-993e-3d1d164ca480"
+          }
+        }
+      },
+      "actions": {
+        "Get_IR_by_ID": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "cp_incidentreports",
+              "recordId": "@triggerOutputs()?['body/cp_incidentreportid']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {}
+        },
+        "Condition_new_record_or_old-record-and-requestapproval-is-true": {
+          "type": "If",
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/createdon']",
+                  "@triggerOutputs()?['body/modifiedon']"
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('Get_IR_by_ID')?['body/cp_requestapproval']",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Get_owner_by_ID": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "systemusers",
+                  "recordId": "@outputs('Get_IR_by_ID')?['body/_ownerid_value']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "IR_Service_Choice_Number": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Start_and_wait_for_an_approval": {
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "parameters": {
+                  "approvalType": "CustomResponse",
+                  "WebhookApprovalCreationInput/responseOptions": [
+                    "Needs Review",
+                    "Approved",
+                    "Rejected"
+                  ],
+                  "WebhookApprovalCreationInput/title": "@{outputs('Get_IR_by_ID')?['body/cp_iridentifierautonumber']} - @{outputs('Get_IR_by_ID')?['body/cp_pleaseselecttheserviceforthisreport@OData.Community.Display.V1.FormattedValue']} Incident Report Approval Request",
+                  "WebhookApprovalCreationInput/assignedTo": "@outputs('join_emails_with_semicolon')",
+                  "WebhookApprovalCreationInput/details": "IR Approval is requsted by @{outputs('Get_owner_by_ID')?['body/fullname']}. Please read these comments for more information: @{triggerOutputs()?['body/cp_approvalrequestercomments']}",
+                  "WebhookApprovalCreationInput/itemLink": "@{parameters('IR Environment Url and App ID (cp_IREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_incidentreportid']}",
+                  "WebhookApprovalCreationInput/itemLinkDescription": "Please click the link to open the incident report for review.",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": true
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval",
+                  "connectionName": "shared_approvals"
+                }
+              },
+              "runAfter": {
+                "join_emails_with_semicolon": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ad3ccde8-306e-4ec8-b5a9-366859d784d8"
+              }
+            },
+            "Switch": {
+              "type": "Switch",
+              "expression": "@outputs('Start_and_wait_for_an_approval')?['body/outcome']",
+              "default": {
+                "actions": {}
+              },
+              "cases": {
+                "Needs_Review": {
+                  "actions": {
+                    "For_each": {
+                      "type": "Foreach",
+                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
+                      "actions": {
+                        "Update_to_Needs_Review": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "cp_incidentreports",
+                              "recordId": "@triggerOutputs()?['body/cp_incidentreportid']",
+                              "item/cp_approverscomments": "@items('For_each')?['comments']",
+                              "item/cp_irapprovalstatus": 121570001,
+                              "item/cp_requestapproval": false
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "connectionName": "shared_commondataserviceforapps"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "case": "Needs Review"
+                },
+                "Approved": {
+                  "actions": {
+                    "For_each_1": {
+                      "type": "Foreach",
+                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
+                      "actions": {
+                        "Update_to_Approved": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "cp_incidentreports",
+                              "recordId": "@triggerOutputs()?['body/cp_incidentreportid']",
+                              "item/cp_approverscomments": "@items('For_each_1')?['comments']",
+                              "item/cp_irapprovalstatus": 121570002,
+                              "item/cp_requestapproval": false,
+                              "item/statecode": 1,
+                              "item/statuscode": 2
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "connectionName": "shared_commondataserviceforapps"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "case": "Approved"
+                },
+                "Rejected": {
+                  "actions": {
+                    "For_each_2": {
+                      "type": "Foreach",
+                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
+                      "actions": {
+                        "Update_to_Rejected": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "cp_incidentreports",
+                              "recordId": "@triggerOutputs()?['body/cp_incidentreportid']",
+                              "item/cp_approverscomments": "@items('For_each_2')?['comments']",
+                              "item/cp_irapprovalstatus": 121570003,
+                              "item/cp_requestapproval": false
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "connectionName": "shared_commondataserviceforapps"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "case": "Rejected"
+                }
+              },
+              "runAfter": {
+                "Start_and_wait_for_an_approval": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "List_approvers": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "cp_incidentreportapprovers",
+                  "$filter": "cp_service eq @{outputs('IR_Service_Choice_Number')}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Get_owner_by_ID": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "IR_Service_Name": {
+              "type": "Compose",
+              "inputs": "@outputs('Get_IR_by_ID')?['body/cp_pleaseselecttheserviceforthisreport@OData.Community.Display.V1.FormattedValue']"
+            },
+            "For_each_3": {
+              "type": "Foreach",
+              "foreach": "@outputs('List_approvers')?['body/value']",
+              "actions": {
+                "Get_staff_by_ID": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "entityName": "cp_staffs",
+                      "recordId": "@items('For_each_3')?['_cp_approver_value']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "GetItem",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  }
+                },
+                "Append_to_array_variable": {
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "ApproverEmails",
+                    "value": "@outputs('Get_staff_by_ID')?['body/cp_email']"
+                  },
+                  "runAfter": {
+                    "Get_staff_by_ID": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {
+                "List_approvers": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "join_emails_with_semicolon": {
+              "type": "Compose",
+              "inputs": "@join(\r\n  variables('ApproverEmails'),';'\r\n)",
+              "runAfter": {
+                "For_each_3": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "IR_Service_Choice_Number": {
+              "type": "Compose",
+              "inputs": "@outputs('Get_IR_by_ID')?['body/cp_pleaseselecttheserviceforthisreport']",
+              "runAfter": {
+                "IR_Service_Name": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {
+            "Initialize_Approver_Emails": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_Approver_Emails": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ApproverEmails",
+                "type": "array"
+              }
+            ]
+          },
+          "runAfter": {
+            "Get_IR_by_ID": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
