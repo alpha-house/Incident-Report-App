@@ -3,6 +3,7 @@
   <WebResourceId>{4bf2a94d-629a-f111-b8dd-70a8a50e7321}</WebResourceId>
   <Name>cp_incidentreportshelltemplate</Name>
   <DisplayName>Incident Report Shell Template</DisplayName>
+  <LanguageCode>0</LanguageCode>
   <WebResourceType>1</WebResourceType>
   <IntroducedVersion>1.0.0.34</IntroducedVersion>
   <IsEnabledForMobileClient>0</IsEnabledForMobileClient>

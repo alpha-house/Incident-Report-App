@@ -1,3 +1,6 @@
 *.png
-printed-incident-report-sample-html-format.html
 solutions/*.zip
+
+# Downloaded/ad-hoc sample outputs saved directly in docs/ (real deliverables
+# live under docs/print-templates/ and are not matched by this).
+docs/*.html

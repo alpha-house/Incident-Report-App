@@ -31,8 +31,11 @@
     <AppModuleComponent type="26" id="{33ffcdfb-79d1-453e-b639-b19cc37ad537}" />
     <AppModuleComponent type="26" id="{54cfddb8-4b42-4f80-a6a9-ba4a0cadc395}" />
     <AppModuleComponent type="60" id="{fe9e5251-a047-f011-8779-000d3af31ea9}" />
+    <AppModuleComponent type="60" id="{502b420c-901f-f011-9989-000d3af31ea9}" />
     <AppModuleComponent type="60" id="{b6b5838b-4aac-49c8-8c2f-07cba68f4fa2}" />
     <AppModuleComponent type="60" id="{d64a25d3-e640-4c96-afab-2cdb0fc71179}" />
+    <AppModuleComponent type="60" id="{806758d1-539a-f111-b8dd-6045bd60d54a}" />
+    <AppModuleComponent type="60" id="{1064ff77-539a-f111-b8dd-70a8a50e7321}" />
     <AppModuleComponent type="62" schemaName="cp_IncidentReport" />
   </AppModuleComponents>
   <AppModuleRoleMaps>

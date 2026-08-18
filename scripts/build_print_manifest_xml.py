@@ -27,10 +27,15 @@ def build_xml(manifest):
 
     lines.append("  <fields>")
     for name, meta in manifest["fields"].items():
-        lines.append(
-            f'    <field name={quoteattr(name)} type={quoteattr(meta["type"])} '
-            f'entityDisplayName={quoteattr(meta["entityDisplayName"])} />'
+        attrs = (
+            f'name={quoteattr(name)} type={quoteattr(meta["type"])} '
+            f'entityDisplayName={quoteattr(meta["entityDisplayName"])}'
         )
+        if "relatedEntity" in meta:
+            attrs += f' relatedEntity={quoteattr(meta["relatedEntity"])}'
+        if "relatedNameField" in meta:
+            attrs += f' relatedNameField={quoteattr(meta["relatedNameField"])}'
+        lines.append(f'    <field {attrs} />')
     lines.append("  </fields>")
 
     lines.append("  <forms>")

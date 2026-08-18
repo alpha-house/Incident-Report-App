@@ -15,7 +15,7 @@
     <field name="cp_client" type="lookup" entityDisplayName="Client" />
     <field name="cp_clientreinformedofrightson" type="date" entityDisplayName="Client Re-informed Of Rights On" />
     <field name="cp_clientstaffhospitalizationduetoinjury" type="choice" entityDisplayName="Client/Staff Hospitalization Due To Injury" />
-    <field name="cp_cpireviewassignedto" type="lookup" entityDisplayName="CPI Review Assigned To" />
+    <field name="cp_cpireviewassignedto" type="lookup" entityDisplayName="CPI Review Assigned To" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
     <field name="cp_cpireviewrequired" type="choice" entityDisplayName="CPI Review Required" />
     <field name="cp_dateandtimeinformed" type="date" entityDisplayName="Date and Time Informed" />
     <field name="cp_datecanadianaccreditationcouncilinformed" type="date" entityDisplayName="Date Canadian Accreditation Council Informed" />
@@ -36,29 +36,29 @@
     <field name="cp_descriptionofincident" type="longText" entityDisplayName="Description of incident" />
     <field name="cp_didtheinjuryresultinanactivewcbclaim" type="choice" entityDisplayName="Did The Injury Result In An Active WCB Claim" />
     <field name="cp_directorrecommendations" type="longText" entityDisplayName="Director Recommendations" />
-    <field name="cp_directorthatwascalled" type="lookup" entityDisplayName="Director That Was Called" />
+    <field name="cp_directorthatwascalled" type="lookup" entityDisplayName="Director That Was Called" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
     <field name="cp_emspolicearrivedat" type="date" entityDisplayName="EMS/Police Arrived At" />
     <field name="cp_followuptypeneeded" type="choice" entityDisplayName="Follow Up Type Needed" />
     <field name="cp_hmisfilenumber" type="shortText" entityDisplayName="HMIS File Number" />
     <field name="cp_ifemployeeleftworkforrecovery" type="longText" entityDisplayName="If Employee Left Work For Recovery" />
     <field name="cp_incidentcategory" type="choice" entityDisplayName="Incident Category" />
     <field name="cp_incidentcategory2" type="choiceMulti" entityDisplayName="Incident Category 2" />
-    <field name="cp_incidentrecordedby" type="lookup" entityDisplayName="Incident Recorded By" />
+    <field name="cp_incidentrecordedby" type="lookup" entityDisplayName="Incident Recorded By" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
     <field name="cp_incidentreport" type="shortText" entityDisplayName="Incident Report" />
     <field name="cp_incidentrequiresclientbereinformedofrights" type="boolean" entityDisplayName="Incident Requires Client Be Re-informed Of Rights" />
     <field name="cp_incidentseverity" type="choice" entityDisplayName="Incident Severity" />
     <field name="cp_incidenttype" type="choice" entityDisplayName="Incident Type" />
-    <field name="cp_investigationassignedto" type="lookup" entityDisplayName="Investigation Assigned To" />
+    <field name="cp_investigationassignedto" type="lookup" entityDisplayName="Investigation Assigned To" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
     <field name="cp_irapprovalstatus" type="choice" entityDisplayName="IR Approval Status" />
     <field name="cp_levelofintoxication" type="choice" entityDisplayName="Level of Intoxication" />
     <field name="cp_listinjuredstaffandinjuries" type="longText" entityDisplayName="List Injured Staff and Injuries" />
     <field name="cp_managercomments" type="longText" entityDisplayName="Manager Comments" />
-    <field name="cp_managersignature" type="longText" entityDisplayName="Manager Signature" />
+    <field name="cp_managersignature" type="signature" entityDisplayName="Manager Signature" />
     <field name="cp_managersignoffdate" type="date" entityDisplayName="Manager Signoff Date" />
     <field name="cp_modifiedworkprovided" type="choice" entityDisplayName="Modified Work Provided" />
-    <field name="cp_nameofdirectorinformed" type="lookup" entityDisplayName="Name of Director Informed" />
-    <field name="cp_nameofmanagerinformed" type="lookup" entityDisplayName="Name of Manager Informed" />
-    <field name="cp_nameofseniordirectorinformed" type="lookup" entityDisplayName="Name of Senior Director Informed" />
+    <field name="cp_nameofdirectorinformed" type="lookup" entityDisplayName="Name of Director Informed" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
+    <field name="cp_nameofmanagerinformed" type="lookup" entityDisplayName="Name of Manager Informed" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
+    <field name="cp_nameofseniordirectorinformed" type="lookup" entityDisplayName="Name of Senior Director Informed" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
     <field name="cp_naturaldisasterorfire" type="choice" entityDisplayName="Natural Disaster or Fire" />
     <field name="cp_oisclinicinfoprovided" type="choice" entityDisplayName="OIS Clinic Info Provided" />
     <field name="cp_otherpeopleinvolved" type="shortText" entityDisplayName="Other People Involved" />
@@ -70,18 +70,18 @@
     <field name="cp_protocolsfollowed" type="longText" entityDisplayName="Protocols Followed" />
     <field name="cp_relatedincident" type="lookup" entityDisplayName="Related Incident" />
     <field name="cp_requestapproval" type="boolean" entityDisplayName="Request Approval" />
-    <field name="cp_reviewingmanager" type="lookup" entityDisplayName="Reviewing Manager" />
-    <field name="cp_shiftsupervisor" type="lookup" entityDisplayName="Shift Supervisor" />
-    <field name="cp_shiftsupervisormanagerpresent" type="lookup" entityDisplayName="Shift Supervisor/Manager Present" />
+    <field name="cp_reviewingmanager" type="lookup" entityDisplayName="Reviewing Manager" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
+    <field name="cp_shiftsupervisor" type="lookup" entityDisplayName="Shift Supervisor" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
+    <field name="cp_shiftsupervisormanagerpresent" type="lookup" entityDisplayName="Shift Supervisor/Manager Present" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
     <field name="cp_significantpropertydamage" type="choice" entityDisplayName="Significant Property Damage" />
     <field name="cp_sstlmngronsite" type="shortText" entityDisplayName="SS/TL/Mngr on Site" />
     <field name="cp_staffassaultresultingininjury" type="choice" entityDisplayName="Staff Assault Resulting In Injury" />
     <field name="cp_staffdebriefdone" type="boolean" entityDisplayName="Staff Debrief Done" />
     <field name="cp_staffinjuryresultedinlosttime" type="choice" entityDisplayName="Staff Injury Resulted In Lost Time" />
-    <field name="cp_staffnotpresentfordebrief" type="lookup" entityDisplayName="Staff Not Present For Debrief" />
-    <field name="cp_staffpresentfordebrief" type="lookup" entityDisplayName="Staff Present For Debrief" />
-    <field name="cp_staffrefuseddebrief" type="lookup" entityDisplayName="Staff Refused Debrief" />
-    <field name="cp_staffsignatures" type="shortText" entityDisplayName="Staff Signatures" />
+    <field name="cp_staffnotpresentfordebrief" type="lookup" entityDisplayName="Staff Not Present For Debrief" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
+    <field name="cp_staffpresentfordebrief" type="lookup" entityDisplayName="Staff Present For Debrief" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
+    <field name="cp_staffrefuseddebrief" type="lookup" entityDisplayName="Staff Refused Debrief" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
+    <field name="cp_staffsignatures" type="signature" entityDisplayName="Staff Signatures" />
     <field name="cp_supplementaryremarks" type="shortText" entityDisplayName="Supplementary Remarks" />
     <field name="cp_timeofincident" type="shortText" entityDisplayName="Time of Incident" />
     <field name="cp_traumaticincidentriskofpsychinjury" type="choice" entityDisplayName="Traumatic Incident – Risk of Psych Injury" />
@@ -92,11 +92,11 @@
     <field name="cp_wasthereastaffinjury" type="boolean" entityDisplayName="Was There A Staff Injury" />
     <field name="cp_wcbclaimdetails" type="longText" entityDisplayName="WCB Claim Details" />
     <field name="cp_whenwasstaffdebriefed" type="date" entityDisplayName="When Was Staff Debriefed" />
-    <field name="cp_whoconductedstaffdebrief" type="lookup" entityDisplayName="Who Conducted Staff Debrief" />
+    <field name="cp_whoconductedstaffdebrief" type="lookup" entityDisplayName="Who Conducted Staff Debrief" relatedEntity="cp_staff" relatedNameField="cp_employeename" />
     <field name="cp_whoconductedstaffdebrief02" type="shortText" entityDisplayName="Who Conducted Staff Debrief 02" />
     <field name="cp_workersnotpresentfordebrief" type="longText" entityDisplayName="Workers Not Present For Debrief" />
     <field name="cp_workerspresentfordebrief" type="shortText" entityDisplayName="Workers Present For Debrief" />
-    <field name="cp_writerssignature" type="longText" entityDisplayName="Writers Signature" />
+    <field name="cp_writerssignature" type="signature" entityDisplayName="Writers Signature" />
     <field name="ownerid" type="owner" entityDisplayName="Owner" />
     <field name="owningbusinessunit" type="lookup" entityDisplayName="Owning Business Unit" />
   </fields>

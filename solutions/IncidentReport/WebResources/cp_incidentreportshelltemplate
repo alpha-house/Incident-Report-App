@@ -158,6 +158,16 @@
             font-style: italic;
         }
 
+        .signature-image {
+            display: block;
+            max-width: 260px;
+            max-height: 90px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 4px 8px;
+        }
+
         .footer {
             text-align: center;
             margin-top: 32px;

@@ -9,6 +9,15 @@
           "connectionReferenceLogicalName": "cp_sharedcommondataserviceforapps_fd4e4"
         },
         "runtimeSource": "embedded"
+      },
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "ahb_sharedoffice365_75361"
+        },
+        "runtimeSource": "invoker"
       }
     },
     "definition": {
@@ -97,7 +106,7 @@
           },
           "runAfter": {}
         },
-        "Get_a_row_by_ID": {
+        "Get_manifest_webresource": {
           "type": "OpenApiConnection",
           "inputs": {
             "parameters": {
@@ -113,7 +122,340 @@
           },
           "runAfter": {
             "Get_IR_by_ID": [
-              "SUCCEEDED"
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_shell_webresource": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "webresourceset",
+              "recordId": "4bf2a94d-629a-f111-b8dd-70a8a50e7321",
+              "$select": "content"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {
+            "Get_manifest_webresource": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_ManifestXml": {
+          "type": "Compose",
+          "inputs": "@xml(\r\n  base64ToBinary(\r\n    outputs('Get_manifest_webresource')?['body/content']\r\n  )\r\n)",
+          "runAfter": {
+            "Get_shell_webresource": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_ShellHtml": {
+          "type": "Compose",
+          "inputs": "@base64ToString(\r\n  outputs('Get_shell_webresource')?['body/content']\r\n)",
+          "runAfter": {
+            "Compose_ManifestXml": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_MatchedVariant": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "MatchedVariant",
+                "type": "string",
+                "value": "@xpath(\r\n  outputs('Compose_ManifestXml'),\r\n  concat('string(//serviceToForm/map[@service=\"', body('Get_IR_by_ID')['cp_pleaseselecttheserviceforthisreport@OData.Community.Display.V1.FormattedValue'], '\"]/@variant)')\r\n)"
+              }
+            ]
+          },
+          "runAfter": {
+            "Compose_ShellHtml": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@empty(\r\n  variables('MatchedVariant')\r\n)",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Set_variable": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "MatchedVariant",
+                "value": "@xpath(\r\n  outputs('Compose_ManifestXml'),\r\n  'string(//serviceToForm/@default)'\r\n)"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {
+            "Initialize_MatchedVariant": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_SectionsHtmlArray": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "SectionsHtmlArray",
+                "type": "array"
+              }
+            ]
+          },
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_SectionNodes": {
+          "type": "Compose",
+          "inputs": "@xpath(\r\n  outputs('Compose_ManifestXml'),\r\n  concat('/manifest/forms/form[@variant=\"', variables('MatchedVariant'), '\"]/section')\r\n)",
+          "runAfter": {
+            "Initialize_SectionsHtmlArray": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Apply_to_each_section_node": {
+          "type": "Foreach",
+          "foreach": "@outputs('Compose_SectionNodes')",
+          "actions": {
+            "Compose_SectionXml": {
+              "type": "Compose",
+              "inputs": "@xml(item())"
+            },
+            "Compose_SectionName": {
+              "type": "Compose",
+              "inputs": "@xpath(\r\n  outputs('Compose_SectionXml'),\r\n  'string(/section/@name)'\r\n)",
+              "runAfter": {
+                "Compose_SectionXml": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Compose_FieldNodes": {
+              "type": "Compose",
+              "inputs": "@xpath(\r\n  outputs('Compose_SectionXml'),\r\n  '/section/field'\r\n)",
+              "runAfter": {
+                "Compose_SectionName": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Apply_to_each_field": {
+              "type": "Foreach",
+              "foreach": "@outputs('Compose_FieldNodes')",
+              "actions": {
+                "Compose_FieldXml": {
+                  "type": "Compose",
+                  "inputs": "@xml(\r\n  items('Apply_to_each_field')\r\n)"
+                },
+                "Compose_FieldName": {
+                  "type": "Compose",
+                  "inputs": "@xpath(\r\n  outputs('Compose_FieldXml'),\r\n  'string(/field/@name)'\r\n)",
+                  "runAfter": {
+                    "Compose_FieldXml": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Compose_FieldLabel": {
+                  "type": "Compose",
+                  "inputs": "@xpath(\r\n  outputs('Compose_FieldXml'),\r\n  'string(/field/@formLabel)'\r\n)",
+                  "runAfter": {
+                    "Compose_FieldName": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Compose_FieldType": {
+                  "type": "Compose",
+                  "inputs": "@xpath(\r\n  outputs('Compose_ManifestXml'), \r\n  concat(\r\n    'string(/manifest/fields/field[@name=\"', \r\n    outputs('Compose_FieldName'), '\"]/@type)')\r\n)",
+                  "runAfter": {
+                    "Compose_FieldLabel": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Compose_FieldRawKey": {
+                  "type": "Compose",
+                  "inputs": "@if(\r\n  equals(\r\n    outputs('Compose_FieldType'), 'lookup'\r\n  ),\r\n  concat(\r\n    '_', \r\n    outputs('Compose_FieldName'),\r\n    '_value'\r\n    ),\r\n    outputs('Compose_FieldName')\r\n)",
+                  "runAfter": {
+                    "Compose_FieldType": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Compose_FieldFormattedKey": {
+                  "type": "Compose",
+                  "inputs": "@if(\r\n  equals(outputs('Compose_FieldType'), 'lookup'),\r\n  concat('_', outputs('Compose_FieldName'),\r\n  '_value@OData.Community.Display.V1.FormattedValue'),\r\n  concat(outputs('Compose_FieldName'), \r\n  '@OData.Community.Display.V1.FormattedValue')\r\n)",
+                  "runAfter": {
+                    "Compose_FieldRawKey": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Compose_FieldValue": {
+                  "type": "Compose",
+                  "inputs": "@coalesce(body('Get_IR_by_ID')?[outputs('Compose_FieldFormattedKey')], body('Get_IR_by_ID')?[outputs('Compose_FieldRawKey')], 'Not provided')",
+                  "runAfter": {
+                    "Compose_FieldFormattedKey": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Append_to_FieldRowsArray": {
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "FieldRowsArray",
+                    "value": "@concat('<tr><td class=\"field-label\">', outputs('Compose_FieldLabel'), '</td><td class=\"field-value\">', outputs('Compose_FieldValue'), '</td></tr>')"
+                  },
+                  "runAfter": {
+                    "Compose_FieldRowHtml": [
+                      "SUCCEEDED"
+                    ]
+                  }
+                },
+                "Compose_FieldRowHtml": {
+                  "type": "Compose",
+                  "inputs": "@      if(\r\n        equals(outputs('Compose_FieldType'), 'signature'),\r\n        if(\r\n          empty(outputs('Compose_FieldValue')),\r\n          concat('<tr><td class=\"field-label\">', outputs('Compose_FieldLabel'), '</td><td><span class=\"field-value empty\">Not signed</span></td></tr>'),\r\n          concat('<tr><td class=\"field-label\">', outputs('Compose_FieldLabel'), '</td><td><img class=\"signature-image\" src=\"', outputs('Compose_FieldValue'), '\" alt=\"', outputs('Compose_FieldLabel'), '\"></td></tr>')\r\n        ),\r\n        concat('<tr><td class=\"field-label\">', outputs('Compose_FieldLabel'), '</td><td class=\"field-value\">', coalesce(outputs('Compose_FieldValue'), 'Not provided'), '</td></tr>')\r\n      )",
+                  "runAfter": {
+                    "Compose_FieldValue": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {
+                "Compose_FieldNodes": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Compose_SectionHtml": {
+              "type": "Compose",
+              "inputs": "@concat('<div class=\"section\"><h2>', outputs('Compose_SectionName'), '</h2><table class=\"field-table\">', join(variables('FieldRowsArray'), ''), '</table></div>')",
+              "runAfter": {
+                "Apply_to_each_field": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Append_to_SectionsHtmlArray": {
+              "type": "AppendToArrayVariable",
+              "inputs": {
+                "name": "SectionsHtmlArray",
+                "value": "@outputs('Compose_SectionHtml')"
+              },
+              "runAfter": {
+                "Compose_SectionHtml": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable_FieldRowsArray": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_variable_FieldRowsArray": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "FieldRowsArray",
+                "type": "array"
+              }
+            ]
+          },
+          "runAfter": {
+            "Compose_SectionNodes": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_AllSectionsHtml": {
+          "type": "Compose",
+          "inputs": "@join(\r\n  variables('SectionsHtmlArray'), ''\r\n)",
+          "runAfter": {
+            "Apply_to_each_section_node": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_FinalHtml": {
+          "type": "Compose",
+          "inputs": "@  replace(replace(replace(replace(outputs('Compose_ShellHtml'), '{{REPORT_TITLE}}', outputs('Compose_ReportTitle')), '{{VARIANT_LABEL}}', coalesce(concat('Fields shown reflect the ''', variables('MatchedVariant'), ''' incident report form.'), '')), '{{HIGHLIGHT_CARDS}}', ''), '{{SECTIONS_HTML}}', coalesce(outputs('Compose_AllSectionsHtml'), ''))",
+          "runAfter": {
+            "Compose_ReportTitle": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_FinalHtmlWithDate": {
+          "type": "Compose",
+          "inputs": "@replace(outputs('Compose_FinalHtml'), '{{GENERATED_AT}}', formatDateTime(convertFromUtc(utcNow(), 'Mountain Standard Time'), 'yyyy-MM-dd HH:mm'))",
+          "runAfter": {
+            "Compose_FinalHtml": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Send_an_email_(V2)": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "emailMessage/To": "@triggerBody()?['email']",
+              "emailMessage/Subject": "@concat(\r\n  'Incident Report - ',\r\n  outputs('Get_IR_by_ID')?['body/cp_incidentreport']\r\n)",
+              "emailMessage/Body": "<p class=\"editor-paragraph\">Hi,<br><br>Please find attached the incident report you requested. Please open the attachment in a browser for correct formatting.</p>",
+              "emailMessage/Attachments": [
+                {
+                  "Name": "@{concat(\r\n  outputs('Compose_ReportTitle'),\r\n  '.html'\r\n)}",
+                  "ContentBytes": "@{\r\n  outputs('Compose_FinalHtmlWithDate')}"
+                }
+              ],
+              "emailMessage/Importance": "Normal"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "operationId": "SendEmailV2",
+              "connectionName": "shared_office365"
+            }
+          },
+          "runAfter": {
+            "Compose_FinalHtmlWithDate": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_ReportTitle": {
+          "type": "Compose",
+          "inputs": "@  coalesce(outputs('Get_IR_by_ID')?['body/cp_incidentreport'], 'Incident Report')",
+          "runAfter": {
+            "Compose_AllSectionsHtml": [
+              "Succeeded"
             ]
           }
         }

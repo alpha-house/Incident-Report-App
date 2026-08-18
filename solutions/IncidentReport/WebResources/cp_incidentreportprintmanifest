@@ -53,7 +53,7 @@
     <field name="cp_levelofintoxication" type="choice" entityDisplayName="Level of Intoxication" />
     <field name="cp_listinjuredstaffandinjuries" type="longText" entityDisplayName="List Injured Staff and Injuries" />
     <field name="cp_managercomments" type="longText" entityDisplayName="Manager Comments" />
-    <field name="cp_managersignature" type="longText" entityDisplayName="Manager Signature" />
+    <field name="cp_managersignature" type="signature" entityDisplayName="Manager Signature" />
     <field name="cp_managersignoffdate" type="date" entityDisplayName="Manager Signoff Date" />
     <field name="cp_modifiedworkprovided" type="choice" entityDisplayName="Modified Work Provided" />
     <field name="cp_nameofdirectorinformed" type="lookup" entityDisplayName="Name of Director Informed" />
@@ -81,7 +81,7 @@
     <field name="cp_staffnotpresentfordebrief" type="lookup" entityDisplayName="Staff Not Present For Debrief" />
     <field name="cp_staffpresentfordebrief" type="lookup" entityDisplayName="Staff Present For Debrief" />
     <field name="cp_staffrefuseddebrief" type="lookup" entityDisplayName="Staff Refused Debrief" />
-    <field name="cp_staffsignatures" type="shortText" entityDisplayName="Staff Signatures" />
+    <field name="cp_staffsignatures" type="signature" entityDisplayName="Staff Signatures" />
     <field name="cp_supplementaryremarks" type="shortText" entityDisplayName="Supplementary Remarks" />
     <field name="cp_timeofincident" type="shortText" entityDisplayName="Time of Incident" />
     <field name="cp_traumaticincidentriskofpsychinjury" type="choice" entityDisplayName="Traumatic Incident – Risk of Psych Injury" />
@@ -96,7 +96,7 @@
     <field name="cp_whoconductedstaffdebrief02" type="shortText" entityDisplayName="Who Conducted Staff Debrief 02" />
     <field name="cp_workersnotpresentfordebrief" type="longText" entityDisplayName="Workers Not Present For Debrief" />
     <field name="cp_workerspresentfordebrief" type="shortText" entityDisplayName="Workers Present For Debrief" />
-    <field name="cp_writerssignature" type="longText" entityDisplayName="Writers Signature" />
+    <field name="cp_writerssignature" type="signature" entityDisplayName="Writers Signature" />
     <field name="ownerid" type="owner" entityDisplayName="Owner" />
     <field name="owningbusinessunit" type="lookup" entityDisplayName="Owning Business Unit" />
   </fields>

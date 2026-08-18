@@ -86,8 +86,23 @@ def build_sections_html(manifest, variant, record):
         for f in section["fields"]:
             field = f["field"]
             label = f["formLabel"] or manifest["fields"].get(field, {}).get("entityDisplayName", field)
+            field_type = manifest["fields"].get(field, {}).get("type")
             value = record.get(field)
-            if value in (None, ""):
+
+            if field_type == "signature":
+                if value in (None, ""):
+                    value_html = '<span class="field-value empty">Not signed</span>'
+                else:
+                    # value is a data:image/...;base64,... URI produced by the Signature
+                    # control -- render it as an image, not as literal text.
+                    value_html = f'<img class="signature-image" src="{esc(value)}" alt="{esc(label)}">'
+                rows.append(
+                    f"                <tr>\n"
+                    f'                    <td class="field-label">{esc(label)}</td>\n'
+                    f"                    <td>{value_html}</td>\n"
+                    f"                </tr>"
+                )
+            elif value in (None, ""):
                 value_html = '<span class="field-value empty">Not provided</span>'
                 rows.append(
                     f"                <tr>\n"

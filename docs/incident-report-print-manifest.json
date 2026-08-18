@@ -60,7 +60,9 @@
     },
     "cp_cpireviewassignedto": {
       "type": "lookup",
-      "entityDisplayName": "CPI Review Assigned To"
+      "entityDisplayName": "CPI Review Assigned To",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_cpireviewrequired": {
       "type": "choice",
@@ -144,7 +146,9 @@
     },
     "cp_directorthatwascalled": {
       "type": "lookup",
-      "entityDisplayName": "Director That Was Called"
+      "entityDisplayName": "Director That Was Called",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_emspolicearrivedat": {
       "type": "date",
@@ -172,7 +176,9 @@
     },
     "cp_incidentrecordedby": {
       "type": "lookup",
-      "entityDisplayName": "Incident Recorded By"
+      "entityDisplayName": "Incident Recorded By",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_incidentreport": {
       "type": "shortText",
@@ -192,7 +198,9 @@
     },
     "cp_investigationassignedto": {
       "type": "lookup",
-      "entityDisplayName": "Investigation Assigned To"
+      "entityDisplayName": "Investigation Assigned To",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_irapprovalstatus": {
       "type": "choice",
@@ -211,7 +219,7 @@
       "entityDisplayName": "Manager Comments"
     },
     "cp_managersignature": {
-      "type": "longText",
+      "type": "signature",
       "entityDisplayName": "Manager Signature"
     },
     "cp_managersignoffdate": {
@@ -224,15 +232,21 @@
     },
     "cp_nameofdirectorinformed": {
       "type": "lookup",
-      "entityDisplayName": "Name of Director Informed"
+      "entityDisplayName": "Name of Director Informed",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_nameofmanagerinformed": {
       "type": "lookup",
-      "entityDisplayName": "Name of Manager Informed"
+      "entityDisplayName": "Name of Manager Informed",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_nameofseniordirectorinformed": {
       "type": "lookup",
-      "entityDisplayName": "Name of Senior Director Informed"
+      "entityDisplayName": "Name of Senior Director Informed",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_naturaldisasterorfire": {
       "type": "choice",
@@ -280,15 +294,21 @@
     },
     "cp_reviewingmanager": {
       "type": "lookup",
-      "entityDisplayName": "Reviewing Manager"
+      "entityDisplayName": "Reviewing Manager",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_shiftsupervisor": {
       "type": "lookup",
-      "entityDisplayName": "Shift Supervisor"
+      "entityDisplayName": "Shift Supervisor",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_shiftsupervisormanagerpresent": {
       "type": "lookup",
-      "entityDisplayName": "Shift Supervisor/Manager Present"
+      "entityDisplayName": "Shift Supervisor/Manager Present",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_significantpropertydamage": {
       "type": "choice",
@@ -312,18 +332,24 @@
     },
     "cp_staffnotpresentfordebrief": {
       "type": "lookup",
-      "entityDisplayName": "Staff Not Present For Debrief"
+      "entityDisplayName": "Staff Not Present For Debrief",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_staffpresentfordebrief": {
       "type": "lookup",
-      "entityDisplayName": "Staff Present For Debrief"
+      "entityDisplayName": "Staff Present For Debrief",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_staffrefuseddebrief": {
       "type": "lookup",
-      "entityDisplayName": "Staff Refused Debrief"
+      "entityDisplayName": "Staff Refused Debrief",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_staffsignatures": {
-      "type": "shortText",
+      "type": "signature",
       "entityDisplayName": "Staff Signatures"
     },
     "cp_supplementaryremarks": {
@@ -368,7 +394,9 @@
     },
     "cp_whoconductedstaffdebrief": {
       "type": "lookup",
-      "entityDisplayName": "Who Conducted Staff Debrief"
+      "entityDisplayName": "Who Conducted Staff Debrief",
+      "relatedEntity": "cp_staff",
+      "relatedNameField": "cp_employeename"
     },
     "cp_whoconductedstaffdebrief02": {
       "type": "shortText",
@@ -383,7 +411,7 @@
       "entityDisplayName": "Workers Present For Debrief"
     },
     "cp_writerssignature": {
-      "type": "longText",
+      "type": "signature",
       "entityDisplayName": "Writers Signature"
     },
     "ownerid": {
